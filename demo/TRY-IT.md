@@ -1,6 +1,6 @@
-# Try it: Phone tree map (Prosper)
+# Try it: Phone tree map
 
-Live page: https://deployment-health.snehshah74.workers.dev
+Live page: the address of your deployed Worker
 
 Demo file: calls-demo.csv
 

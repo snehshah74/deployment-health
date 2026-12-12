@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: prosper-map
+    name: phone-tree-map
     runtime: node
     plan: free
     buildCommand: npm run build
