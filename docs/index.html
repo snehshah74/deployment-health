@@ -1,614 +1,240 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deployment health</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone tree map</title>
 <style>
-:root{--paper:#F8F9F7;--ink:#10181C;--mut:#55626A;--faint:#8794A0;--rule:rgba(16,24,28,.14);--soft:rgba(16,24,28,.06);--done:#2B7A74;--hand:#DDA43A;--fail:#C8401F;--none:#D3D8DB;--failbg:#FBEEE9;--goodbg:#E7F2EF;
---serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans)}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-.top{display:flex;align-items:baseline;justify-content:space-between;padding:24px 0 20px}
-.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em}
-.tag{color:var(--mut);font-size:14px}
-.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:500;font-size:15px}
-.btn:hover{background:var(--soft)}.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:#27343B}
-.btn.sm{height:32px;padding:0 12px;font-size:14px;border-radius:6px;border-color:var(--rule)}
-.btn[disabled]{opacity:.5;cursor:default}
-.lnk{background:none;border:0;padding:0;font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);cursor:pointer}
-.lnk:hover{text-decoration-color:var(--ink)}
-.num{font-variant-numeric:tabular-nums}
-/* start */
-.hero{padding:40px 0 20px}
-h1{font-family:var(--serif);font-weight:500;font-size:64px;line-height:1.02;letter-spacing:-.03em;margin:0 0 22px;max-width:12em}
-.lede{font-size:19px;color:var(--mut);max-width:32em;margin:0 0 28px}
-.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.demo{margin:48px 0 0;padding:28px 0 0;border-top:1px solid var(--rule)}
-.cap{font-size:13px;color:var(--mut);margin:12px 0 0;max-width:46em}
-.need{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:44px 0 20px;padding-top:24px;border-top:1px solid var(--rule)}
-.need h2{grid-column:1/-1;font-size:15px;font-weight:600;margin:0 0 10px}
-.need div{padding:10px 0;border-top:1px solid var(--soft);font-size:14px;color:var(--mut)}.need b{display:block;color:var(--ink);font-weight:600}
-.drop{margin:22px 0 0;color:var(--mut);font-size:14px;padding:18px 20px;border:1.5px dashed #B8BEC2;border-radius:10px;max-width:34em}.drop b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
-.drop.over{background:var(--goodbg);border-color:var(--done)}
-.err{display:none;margin-top:16px;background:var(--failbg);color:#7A2410;border-radius:8px;padding:12px 14px;font-size:14px;max-width:38em}
-/* results */
-#res{display:none;padding:12px 0 90px}
-.when{color:var(--mut);font-size:14px;margin:0 0 14px}
-h2.big{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.08;letter-spacing:-.025em;margin:0 0 34px;max-width:19em}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:56px}
-.tile{padding:18px 24px 18px 0;border-right:1px solid var(--rule);margin-right:24px}.tile:last-child{border-right:0;margin-right:0}
-.tile .l{font-size:14px;color:var(--mut)}.tile .v{font-family:var(--serif);font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:2px 0}
-.tile .c{font-size:14px;color:var(--mut)}.tile .c.down{color:var(--fail)}.tile .c.up{color:var(--done)}
-.sec{margin:0 0 64px}
-.sec>h3{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.015em;margin:0 0 6px}
-.sec>.sub{color:var(--mut);margin:0 0 24px;max-width:44em}
-/* call tape */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
-.chip{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip.bad:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--fail);margin-right:8px}
-.chip.good:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--done);margin-right:8px}
-select{height:34px;border:1px solid var(--rule);border-radius:8px;background:transparent;padding:0 10px;max-width:100%;font-size:14px}
-.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:14px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
-.tapehead{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
-.tapehead b{font-family:var(--serif);font-size:22px;font-weight:500}
-svg text{font-family:var(--sans);font-size:12px;fill:var(--faint)}
-/* findings */
-.find{display:grid;grid-template-columns:230px 1fr;gap:12px 40px;padding:28px 0;border-top:1px solid var(--rule)}
-.find:last-of-type{border-bottom:1px solid var(--rule)}
-.pair{font-family:var(--serif);font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1;white-space:nowrap}
-.pair .a{color:var(--faint)}.pair .ar{font-size:26px;color:var(--faint);margin:0 8px;vertical-align:4px;font-family:var(--sans)}.pair .b{color:var(--fail)}
-.pair small{display:block;font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--mut);margin-top:10px;font-weight:400}
-.find h4{font-size:19px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}.find .where{color:var(--mut);margin-bottom:12px}
-.find p{margin:0 0 6px;max-width:44em}.k{color:var(--mut)}
-.row{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
-.win{border-left:3px solid var(--done);padding:6px 0 6px 14px;margin-top:18px;color:#1D4F4B}
-.none{padding:18px 0;color:var(--mut);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.drill{display:none;grid-column:1/-1;margin-top:10px;padding:20px 0 0;border-top:1px solid var(--soft)}
-.drill h5{font-size:14px;font-weight:600;margin:0 0 8px}
-.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.tk{display:none;grid-column:1/-1;white-space:pre-wrap;font-size:14px;border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin-top:6px;color:#26333A}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{font-weight:500;color:var(--mut);text-align:left;font-size:14px;padding:0 12px 8px 0;border-bottom:1px solid var(--rule)}
-td{padding:9px 12px 9px 0;border-bottom:1px solid var(--soft);vertical-align:middle}
-td.r,th.r{text-align:right}
-.delta{font-size:14px}.delta.d{color:var(--fail)}.delta.u{color:var(--done)}.delta.f{color:var(--faint)}
-.bar{display:inline-block;height:6px;border-radius:2px;background:var(--done);vertical-align:middle;margin-right:10px;opacity:.85}
-/* agent */
-.mode{color:var(--mut);margin:0 0 14px;font-size:14px}
-.qrow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
-.qrow input{flex:1;min-width:240px;height:44px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:0 2px;border-radius:0}
-.qrow input:focus-visible{outline:0;border-bottom-width:3px}
-#code{display:none;width:160px;flex:none!important;min-width:0!important}
-.steps{margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
-.steps li{padding:3px 0 3px 18px;position:relative}.steps li:before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:2px;background:var(--done)}
-.plan{margin-top:24px;padding-top:6px}
-.plan .head{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin:0 0 10px;max-width:30em}
-.plan .ans{border-left:3px solid var(--done);padding:4px 0 4px 14px;margin:14px 0}
-.act{padding:14px 0;border-top:1px solid var(--rule)}.act .t{font-weight:600;font-size:17px}.act .w{color:#33414A;margin:2px 0;max-width:46em}.act .o{font-size:14px;color:var(--faint)}
-.note{white-space:pre-wrap;border-left:3px solid var(--rule);padding:6px 0 6px 20px;margin:16px 0;max-width:46em}
-details.rd{margin-top:32px;color:var(--mut);font-size:14px}details.rd summary{cursor:pointer}.pad{padding:14px 0 0}
-h5.s{font-size:14px;font-weight:600;margin:28px 0 6px}
-#grid,.drill{overflow-x:auto}
-@media(max-width:900px){.wrap{padding:0 20px}.bar{display:none}th,td{padding-right:8px}h1{font-size:42px}.lede{font-size:17px}.tag{display:none}h2.big{font-size:32px}.tiles{grid-template-columns:1fr 1fr}.tile{border-right:0;margin-right:0;padding-right:12px;border-bottom:1px solid var(--soft)}.find{grid-template-columns:1fr}.dg{grid-template-columns:1fr}.need{grid-template-columns:1fr}.pair{font-size:38px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<div class="top"><div class="logo">Deployment health</div><div class="tag">A weekly review of AI phone-agent calls</div></div>
-
+@font-face{font-family:ISerif;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:ISans;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:ISans;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:ISans;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:JBM;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#ECEEF5;--card:#F8F9FC;--ink:#171B3B;--ink2:#4B5273;--ink3:#7C84A3;--line:#D5D9E8;--flow:#8E97D6;--flow2:#C9CEEC;--drop:#F0614B;--ok:#2E7D5B;--ui:ISans,system-ui,sans-serif;--serif:ISerif,Georgia,serif;--mono:JBM,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header{max-width:1280px;margin:0 auto;padding:28px 28px 8px;display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap}
+h1{font:400 clamp(30px,4.4vw,50px)/1.05 var(--serif);margin:0;letter-spacing:-.01em;max-width:620px}
+.hn{display:flex;gap:28px;align-items:flex-end;margin-left:auto}.hn div{min-width:90px}.hn b{display:block;font:400 44px/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:tabular-nums}.hn b.g{color:var(--ok)}.hn span{font-size:13.5px;color:var(--ink2)}.hn .ar{font:400 30px var(--serif);color:var(--ink3);min-width:0;padding-bottom:6px}
+main>section{min-width:0}
+main{max-width:1280px;margin:0 auto;padding:12px 28px 56px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px}
+@media(max-width:1000px){main{grid-template-columns:1fr;padding:12px 16px 40px}header{padding:20px 16px 4px}.hn{margin-left:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}.card h2{font:400 24px/1.2 var(--serif);margin:0 0 2px}.st{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tab{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:14px}.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.tab small{font:400 11px var(--mono);margin-left:6px;opacity:.8}
+.flow{overflow-x:auto}.flow svg{display:block;min-width:760px;width:100%;height:auto}.flow text{font:500 12.5px var(--ui);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.flow .pc{font:600 12px var(--mono);fill:#B8321F}
+.flow .nd{cursor:pointer}.flow .nd:hover rect:first-of-type,.flow .nd.sel rect:first-of-type{stroke:var(--ink);stroke-width:2}.legend{font-size:13px;color:var(--ink2);display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.det h3{font:400 22px var(--serif);margin:0}.det .path{font:400 12.5px var(--mono);color:var(--ink2);margin:2px 0 10px;word-break:break-word}
+.reas{margin:8px 0}.reas div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:3px 0}.reas .b{height:6px;background:var(--flow2);border-radius:3px;overflow:hidden}.reas .b i{display:block;height:100%;background:var(--drop)}.reas .n{font:400 12px var(--mono);color:var(--ink2)}
+.fix{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}.fix b{display:block}.fix p{margin:4px 0;font-size:14.5px;color:var(--ink2)}.fix .pr{font-family:var(--mono);font-size:12.5px;background:var(--bg);padding:8px;border-radius:6px;color:var(--ink);white-space:pre-wrap}
+.q{list-style:none;margin:0;padding:0}.q li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.q li:first-child{border-top:0}.q input{width:18px;height:18px;accent-color:var(--ink)}.q small{display:block;color:var(--ink3);font-size:12.5px}.q .n{font:400 12px var(--mono);color:var(--drop)}.q button.lk{all:unset;cursor:pointer;font-weight:500}.q button.lk:hover{text-decoration:underline}
+.sl{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px}.sl input{flex:1;accent-color:var(--ink)}
+.btn{height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--ink);background:transparent}.btn.pri{background:var(--ink);color:#fff}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input[type=text],input[type=password]{height:38px;border:1px solid var(--line);background:#fff;border-radius:19px;padding:0 14px;min-width:0;flex:1 1 160px}
+.agentmsg{display:none;margin-top:8px;background:#FBE3DE;color:#8C2616;padding:8px 12px;border-radius:8px;font-size:14.5px}
+#steps{list-style:none;margin:10px 0 0;padding:0;color:var(--ink2);font-size:14px}#steps li{padding:2px 0 2px 16px;position:relative}#steps li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--flow)}
+.planout{display:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}.planout ol{margin:6px 0;padding-left:20px}
+details.conn{margin-top:10px;color:var(--ink2);font-size:14px}details.conn summary{cursor:pointer}details .row{margin-top:8px}.small{font-size:13px;color:var(--ink3)}
+textarea{width:100%;height:80px;background:#fff;border:1px solid var(--line);border-radius:10px;font:12px var(--mono);padding:8px}.empty{color:var(--ink2);font-size:15px;padding:8px 0}
+</style></head><body>
+<header><h1>Where your phone agent loses calls to payer menus</h1><div class="hn" id="hn"></div></header>
 <main>
-<section id="start" class="hero">
-  <h1>Which workflows slipped this week, and why</h1>
-  <p class="lede">Upload an export of your AI phone-agent calls. You get the customers, workflows and payers that got worse, the failure reason that grew, a ticket for engineering and a note for each customer.</p>
-  <div class="acts"><button class="btn pri" id="sample">Try the sample: 3,700 calls, 3 customers</button><label class="btn" for="file">Choose a file</label><input id="file" type="file" accept=".csv,.tsv,.txt,.psv" hidden></div>
-  <div class="acts" id="livebox" style="display:none;margin-top:14px"><input id="lcode" type="password" placeholder="Access code" aria-label="Access code for live data" autocomplete="off" style="height:44px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;width:170px;font:inherit;padding:0 2px"><button class="btn" id="live">Load live data</button><span class="tag" id="livenote"></span></div>
-  <div class="drop" id="drop"><b>Drop a file here</b>CSV, TSV or pipe-delimited. It is read in your browser and nothing is stored.</div>
-  <div class="err" id="err"></div>
-  <div class="demo"><div id="demotape"></div><p class="cap">Every square is one call. This is invented data for one customer's claim status calls with one payer, over 28 days. When the payer's phone menu changed, the red squares appeared.</p></div>
-  <div class="need">
-    <h2>What the file needs</h2>
-    <div><b>date</b>Required. 2026-12-08, 2026-12-08 14:30 or 12/08/2026.</div>
-    <div><b>outcome</b>Required. Completed, transferred, failed, voicemail and similar words are understood.</div>
-    <div><b>customer</b>The health system or practice the call was for.</div>
-    <div><b>workflow</b>Eligibility, claim status, prior authorization.</div>
-    <div><b>payer</b>Needed to find a problem tied to one payer.</div>
-    <div><b>reason</b>Why a call failed or was handed off. Needed to say why.</div>
-  </div>
-</section>
-
-<section id="res">
-  <p class="when" id="when"></p>
-  <h2 class="big" id="headline"></h2>
-  <div class="tiles" id="tiles"></div>
-
-  <div class="sec">
-    <h3>The call tape</h3>
-    <p class="sub">Each square is one call. Pick a finding or any customer workflow to see what happened day by day. The shaded days are this week.</p>
-    <div class="chips" id="chips"></div>
-    <div class="tapehead"><b id="tapetitle"></b><span class="k" id="tapesub"></span></div>
-    <div id="chart"></div>
-    <div class="legend" id="legend"></div>
-  </div>
-
-  <div class="sec" id="issues"></div>
-
-  <div class="sec">
-    <h3>Every customer and workflow</h3>
-    <p class="sub">This week, with the change from the three weeks before.</p>
-    <div id="grid"></div>
-  </div>
-
-  <div class="sec">
-    <h3>Ask the agent</h3>
-    <p class="sub">It reads the export with tools, checks the numbers, and ranks what to do first.</p>
-    <p class="mode" id="amode"></p>
-    <div class="qrow"><input id="q" placeholder="Optional question, for example: is the Northern Mutual problem on all customers?" aria-label="Question"><input id="code" type="password" placeholder="Access code" aria-label="Access code" autocomplete="off"><button class="btn pri" id="go">Review this week</button></div>
-    <div class="qrow" id="connect" style="display:none;margin-top:14px"><input id="apiurl" placeholder="https://your-deployment.workers.dev" aria-label="Agent backend address"><button class="btn" id="conbtn">Connect</button></div>
-    <ul class="steps" id="steps"></ul>
-    <div id="planout"></div>
-  </div>
-
-  <div class="sec">
-    <h3>Tickets and customer notes</h3>
-    <p class="sub">Written from the numbers in the export. Review before you send; nothing here is sent for you.</p>
-    <div id="outs"></div>
-  </div>
-
-  <div class="acts"><button class="btn" id="dl">Download report</button><button class="btn" id="again">Start over</button></div>
-  <details class="rd" id="read"></details>
-</section>
+ <section>
+  <div class="card"><h2>Call flow</h2><p class="st">Each band is the calls that reached a menu step. The red part is where calls stopped. Select a step.</p><div class="tabs" id="tabs" role="tablist"></div><div class="flow" id="flow"></div><div class="legend"><span><i style="background:var(--flow)"></i>calls that moved on</span><span><i style="background:var(--drop)"></i>calls that stopped here</span></div></div>
+  <div class="card det" id="det"></div>
+ </section>
+ <section>
+  <div class="card"><h2>Fix queue</h2><p class="st">Steps losing the most calls. Tick the fixes you will make.</p><ul class="q" id="queue"></ul><div class="sl"><label for="rec">Calls recovered by a fix</label><input id="rec" type="range" min="10" max="90" step="5" value="50"><span id="recv" class="small"></span></div><p class="small">The recovery share is your assumption. It is not measured.</p></div>
+  <div class="card"><h2>Ask the agent</h2><p class="st" id="amode"></p>
+   <div class="row"><input type="text" id="q" placeholder="Ask about these calls" aria-label="Question for the agent"></div>
+   <div class="row" style="margin-top:8px"><input type="password" id="code" placeholder="Access code" aria-label="Access code" autocomplete="off" style="display:none"><button class="btn pri" id="plan">Pick the first fixes</button></div>
+   <div class="agentmsg" id="amsg"></div><ul id="steps"></ul><div class="planout" id="planout"></div>
+   <details class="conn"><summary>Connect an agent backend</summary><div class="row"><input type="text" id="apiurl" placeholder="https://your-backend.example" aria-label="Backend address"><button class="btn" id="conbtn">Connect</button></div></details>
+   <p class="small" style="margin-top:10px">The agent reads the call paths with tools and simulates before it chooses. It can only pick steps the rules flagged and a reason actually seen at that step. Fix wording comes from a fixed list and every number is calculated by the server.</p></div>
+  <div class="card"><h2>Use your own calls</h2><p class="st">Paste a call export with payer, menu path (steps separated by &gt;), outcome and, for stopped calls, a reason.</p><textarea id="csv" placeholder="call_id,payer,path,outcome,reason" aria-label="Call export"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="load">Load calls</button><button class="btn" id="reset">Back to sample</button><span class="small" id="upmsg"></span></div></div>
+ </section>
 </main>
-</div>
-
 <script src="config.js"></script>
 <script>
-const CallKit=(function(){const module={exports:{}};'use strict';
-// Reads an export of AI phone-agent calls (CSV, TSV, pipe or semicolon) and works out, for every customer and workflow,
-// how the deployment is performing, what changed this week, and where the failures are concentrated.
-// Column names are matched loosely so an export can be used without renaming.
-
-const SYN = {
-  call_id: 'callid id call sessionid conversationid',
-  ts: 'date datetime timestamp calltime startedat starttime createdat calldate time',
-  customer: 'customer client organization org account healthsystem practice facility tenant',
-  workflow: 'workflow task calltype usecase type process flow agent',
-  payer: 'payer payor insurance plan carrier insurer payername',
-  outcome: 'outcome status result disposition callresult callstatus',
-  reason: 'failurereason reason error errorreason handoffreason failcode endreason',
-  duration: 'duration durationsec durationseconds seconds calllength length talktime',
+const DOMAIN=(function(){const module={exports:{}};const exports=module.exports;'use strict';
+// Phone tree map: calls made by an AI phone agent to payer phone systems, as paths through each payer's menu.
+// The sample calls are invented, generated from a fixed seed. Browser and server.
+const REASONS = {
+  speech: { label: 'Menu did not understand the agent', fix: 'Send digits as keypad tones instead of speaking them', prompt: 'At this prompt, send the answer as keypad tones (DTMF) when the menu allows it. If it asks for speech, say each digit slowly with a pause between groups.' },
+  missing: { label: 'Asked for something the agent did not have', fix: 'Give the agent this field before the call starts', prompt: 'Before dialling, collect the field this prompt asks for and pass it in the call brief. If the field is not known, ask the menu for the alternative path (for example, search by claim number).' },
+  hold: { label: 'Hold was too long', fix: 'Raise the hold limit and call at a quieter time', prompt: 'Stay on hold for up to the longer limit before hanging up, and schedule these calls for early morning when queues are short.' },
+  wrong: { label: 'Chose the wrong menu option', fix: 'Reword the option the agent listens for', prompt: 'Listen for the full list of options before choosing. Pick the option that mentions provider claims, not the first one that mentions claims.' },
+  loop: { label: 'Menu sent the agent back to the start', fix: 'Add a fallback that asks for a representative after one repeat', prompt: 'If the same menu plays twice, say "representative" or press 0 instead of repeating the answer.' },
 };
-const MAP = {}; Object.entries(SYN).forEach(([k, v]) => v.split(' ').forEach(w => (MAP[w] = MAP[w] || k)));
-const norm = h => String(h).toLowerCase().replace(/[^a-z0-9]/g, '');
-
-function detectDelim(lines) {
-  let best = ',', score = 0;
-  for (const d of [',', '\t', '|', ';']) {
-    const counts = lines.slice(0, 25).map(l => l.split(d).length).sort((a, b) => a - b);
-    const mode = counts[Math.floor(counts.length / 2)]; const same = counts.filter(c => c === mode).length / counts.length;
-    const sc = mode > 1 ? same * Math.min(mode, 30) : 0; if (sc > score) { score = sc; best = d; }
+const RIDS = Object.keys(REASONS);
+const MIN_REACHED = 15, RECOVER = 0.5;
+function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// each branch: list of nodes, the chance to continue past each node, and the reasons used when the call stops there
+const BR = {
+  status: { weight: .5, nodes: ['Main menu', 'Provider services', 'Claims', 'Claim status', 'Enter NPI', 'Enter claim number', 'Answer'] },
+  elig: { weight: .32, nodes: ['Main menu', 'Provider services', 'Eligibility', 'Enter member ID', 'Enter date of birth', 'Answer'] },
+  auth: { weight: .18, nodes: ['Main menu', 'Provider services', 'Prior authorization', 'Auth status', 'Enter auth number', 'Answer'] },
+};
+function makeSample(seed) {
+  const R = rng(seed || 20261211), calls = [], payers = ['Northwind Health', 'Cedar Mutual', 'Blue Harbor', 'Summit Care'];
+  // [payer, node] -> [drop chance, reason weights]
+  const P = { 'Summit Care|Enter NPI': [.4, { speech: 1 }], 'Cedar Mutual|Answer': [.0, {}], 'Cedar Mutual|Claim status': [.3, { hold: .8, loop: .2 }], 'Northwind Health|Enter member ID': [.27, { missing: 1 }], 'Blue Harbor|Provider services': [.16, { wrong: .7, loop: .3 }], 'Summit Care|Auth status': [.2, { loop: 1 }], 'Cedar Mutual|Enter date of birth': [.14, { speech: 1 }] };
+  for (let i = 0; i < 960; i++) {
+    const payer = payers[Math.floor(R() * 4)]; let x = R(), key = 'status'; for (const k of Object.keys(BR)) { if (x < BR[k].weight) { key = k; break; } x -= BR[k].weight; }
+    const nodes = BR[key].nodes, path = []; let drop = null;
+    for (let d = 0; d < nodes.length; d++) { path.push(nodes[d]); if (nodes[d] === 'Answer') break; const cfg = P[payer + '|' + nodes[d]], base = d === 0 ? 0.02 : 0.035, pr = cfg ? cfg[0] : base;
+      if (R() < pr) { let reasons = cfg ? cfg[1] : { speech: .2, missing: .2, hold: .2, wrong: .2, loop: .2 }, y = R(), why = 'loop'; for (const r of Object.keys(reasons)) { if (y < reasons[r]) { why = r; break; } y -= reasons[r]; } drop = why; break; } }
+    calls.push({ id: 'K' + (4000 + i), payer, path, outcome: drop ? 'drop' : 'done', reason: drop || '', day: 1 + Math.floor(R() * 7), secs: Math.round((drop ? 60 + R() * 200 : 140 + R() * 260)) });
   }
-  return best;
+  return calls;
 }
-function records(text, delim) {
-  const out = []; let f = [], cur = '', q = false, line = 1, start = 1;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else { if (ch === '\n') line++; cur += ch; } continue; }
-    if (ch === '"' && cur === '') { q = true; continue; }
-    if (ch === delim) { f.push(cur); cur = ''; continue; }
-    if (ch === '\r') continue;
-    if (ch === '\n') { f.push(cur); if (!(f.length === 1 && f[0].trim() === '')) out.push({ f, line: start }); f = []; cur = ''; line++; start = line; continue; }
-    cur += ch;
-  }
-  if (cur !== '' || f.length) { f.push(cur); if (!(f.length === 1 && f[0].trim() === '')) out.push({ f, line: start }); }
-  return out;
-}
-function when(s) {
-  s = String(s || '').trim(); if (!s) return null; let m;
-  if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{2}))?/.exec(s))) return Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
-  if ((m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(s))) return Date.UTC(+m[3], +m[1] - 1, +m[2], +(m[4] || 0), +(m[5] || 0));
-  return null;
-}
-const DAY = 864e5, dayStr = ms => new Date(ms).toISOString().slice(0, 10);
-const startOfDay = ms => Math.floor(ms / DAY) * DAY;
-function outcomeOf(v) {
-  const s = String(v || '').toLowerCase();
-  if (/voicemail|no[\s_-]?answer|\bbusy\b|unanswered|answering machine/.test(s)) return 'noanswer';
-  if (/transfer|hand(ed)?[\s_-]?off|escalat|human|agent[\s_-]?assist|\bstaff\b/.test(s)) return 'handoff';
-  if (/fail|error|abandon|disconnect|\bdrop|unsuccess|time[\s_-]?out/.test(s)) return 'failed';
-  if (/\bcomplet|\bsuccess|\bresolved|\bverified|\bconfirmed|\bdone\b/.test(s)) return 'completed';
-  return 'other';
-}
-const OUTCOME_LABEL = { completed: 'Completed by the agent', handoff: 'Handed to a person', failed: 'Failed', noanswer: 'No answer or voicemail', other: 'Other' };
-
-// Rate = completed / calls that reached a person or system (voicemail and no-answer excluded).
-const reached = s => s.completed + s.handoff + s.failed + s.other;
-const rate = s => (reached(s) ? s.completed / reached(s) : null);
-const blank = () => ({ calls: 0, completed: 0, handoff: 0, failed: 0, noanswer: 0, other: 0, secs: 0, doneSecs: 0 });
-function tally(s, c) { s.calls++; s[c.outcome]++; s.secs += c.secs; if (c.outcome === 'completed') s.doneSecs += c.secs; }
-function zDrop(a, na, b, nb) { // is rate b (recent) lower than rate a (baseline)? returns z
-  if (!na || !nb) return 0; const p = (a * na + b * nb) / (na + nb); const se = Math.sqrt(p * (1 - p) * (1 / na + 1 / nb)); return se ? (a - b) / se : 0;
-}
-const PLAYBOOK = [
-  [/ivr|menu|navigat|prompt not recogn|dtmf/, 'Re-map the payer\'s phone menu path and add a test call for this payer so a menu change is caught before customers notice.'],
-  [/not found|no record|no match|member|subscriber|id format|invalid id|claim.*(missing|not)/, 'Check the identifiers the customer sends (format, leading zeros, plan prefix, date of birth) and agree a validation rule with them.'],
-  [/auth|npi|tin|credential|provider.*(mismatch|not)/, 'Verify the provider identifiers and credentials used for this payer, and confirm they match what the payer has on file.'],
-  [/down|unavailable|outage|system|timeout|time.?out|error 5/, 'Add a retry window and an alert for payer outages, and confirm with the payer whether there was one.'],
-  [/hold|wait|queue|long/, 'Tune hold-time handling and the time of day these calls are placed.'],
-  [/speech|recogni|misheard|transcri|accent|noise/, 'Review transcripts for recognition errors on this payer\'s prompts and add the missed phrases.'],
-  [/policy|not covered|requires|manual|supervisor|complex|exception/, 'Decide whether this case should be automated or routed straight to a person, and write the rule down.'],
-];
-const playbook = r => { const s = String(r || '').toLowerCase(); const hit = PLAYBOOK.find(p => p[0].test(s)); return hit ? hit[1] : 'Pull a sample of these calls, read the transcripts, and write down the pattern before changing anything.'; };
-
-function analyze(text, opts) {
-  opts = opts || {};
-  const t = String(text || '').replace(/^﻿/, '');
-  if (!t.trim()) return { error: 'The file is empty.' };
-  if (t.slice(0, 4) === 'PK\u0003\u0004') return { error: 'This is an Excel file. Open it and save as CSV, then upload the CSV.' };
-  if (t.startsWith('%PDF')) return { error: 'This is a PDF. Upload the call export as CSV, TSV or pipe-delimited text.' };
-  if (/\u0000/.test(t.slice(0, 2000))) return { error: 'This looks like a binary file, not text. Upload a CSV, TSV or pipe-delimited call export.' };
-  const raw = t.split(/\r?\n/); const delim = detectDelim(raw.filter(l => l.trim()));
-  const recs = records(t, delim); if (recs.length < 2) return { error: 'The file needs a header row and at least one call.' };
-  const header = recs[0].f; const col = {};
-  header.forEach((h, i) => { const k = MAP[norm(h)]; if (k && !(k in col)) col[k] = i; });
-  const need = ['ts', 'outcome']; const missing = need.filter(k => !(k in col));
-  if (missing.length) return { error: 'Missing ' + missing.map(k => ({ ts: 'a date or timestamp column', outcome: 'an outcome column' })[k]).join(' and ') + '. Columns seen: ' + header.map(h => h.trim()).filter(Boolean).join(', ') + '.' };
-  const get = (r, k) => (k in col && r.f[col[k]] !== undefined ? String(r.f[col[k]]).trim() : '');
-  const calls = []; let skipped = 0, noDate = 0;
-  for (const r of recs.slice(1)) {
-    const ms = when(get(r, 'ts')); if (ms === null) { noDate++; continue; }
-    const outcome = outcomeOf(get(r, 'outcome')); const secs = parseFloat(get(r, 'duration')) || 0;
-    calls.push({ id: get(r, 'call_id') || 'line ' + r.line, line: r.line, day: startOfDay(ms), customer: get(r, 'customer') || 'All customers', workflow: get(r, 'workflow') || 'All workflows', payer: get(r, 'payer') || '', outcome, rawOutcome: get(r, 'outcome'), reason: get(r, 'reason'), secs });
-  }
-  if (!calls.length) return { error: 'No calls had a readable date. Dates can look like 2026-12-08, 2026-12-08 14:30 or 12/08/2026.' };
-  const maxDay = Math.max.apply(null, calls.map(c => c.day)); const asOf = opts.asOf ? startOfDay(when(opts.asOf)) : maxDay;
-  const recentFrom = asOf - 6 * DAY, baseFrom = recentFrom - 21 * DAY, minDay = Math.min.apply(null, calls.map(c => c.day));
-  const win = c => (c.day >= recentFrom && c.day <= asOf ? 'recent' : c.day >= baseFrom && c.day < recentFrom ? 'base' : null);
-  const hasBaseline = minDay < recentFrom;
-  const seg = (key) => { const m = new Map(); calls.forEach(c => { const w = win(c); const k = key(c); let o = m.get(k); if (!o) { o = { all: blank(), recent: blank(), base: blank(), first: k }; m.set(k, o); } tally(o.all, c); if (w) tally(o[w], c); }); return m; };
-  const cellMap = seg(c => c.customer + '\u0001' + c.workflow), payerMap = seg(c => c.customer + '\u0001' + c.workflow + '\u0001' + c.payer);
-  const cells = [...cellMap.entries()].map(([k, o]) => { const [customer, workflow] = k.split('\u0001'); return { customer, workflow, calls: o.all.calls, rate: rate(o.all), recent: o.recent, base: o.base, rateRecent: rate(o.recent), rateBase: rate(o.base), all: o.all }; });
-  const payers = [...payerMap.entries()].map(([k, o]) => { const [customer, workflow, payer] = k.split('\u0001'); return { customer, workflow, payer, recent: o.recent, base: o.base, rateRecent: rate(o.recent), rateBase: rate(o.base), all: o.all }; }).filter(p => p.payer);
-  // Reason shift inside a segment: which failure or handoff reason grew most as a share of problem calls.
-  const reasonShare = (cs, w) => { const m = {}; let n = 0; cs.forEach(c => { if (win(c) !== w || !(c.outcome === 'failed' || c.outcome === 'handoff')) return; const r = c.reason || '(no reason given)'; m[r] = (m[r] || 0) + 1; n++; }); return { m, n }; };
-  const issues = [], wins = [];
-  const test = (rows, level) => rows.forEach(p => {
-    const nB = reached(p.base), nR = reached(p.recent); if (nB < 25 || nR < 25 || p.rateBase === null || p.rateRecent === null) return;
-    const z = zDrop(p.rateBase, nB, p.rateRecent, nR), delta = p.rateRecent - p.rateBase;
-    const inSeg = c => c.customer === p.customer && c.workflow === p.workflow && (level === 'payer' ? c.payer === p.payer : true);
-    const segCalls = calls.filter(inSeg); const a = reasonShare(segCalls, 'base'), b = reasonShare(segCalls, 'recent');
-    let top = null; Object.keys(b.m).forEach(r => { const grew = b.m[r] / (b.n || 1) - (a.m[r] || 0) / (a.n || 1); if (!top || grew > top.grew) top = { reason: r, grew, recentShare: b.m[r] / (b.n || 1), baseShare: (a.m[r] || 0) / (a.n || 1), count: b.m[r] }; });
-    const item = { level, customer: p.customer, workflow: p.workflow, payer: p.payer || '', rateBase: p.rateBase, rateRecent: p.rateRecent, delta, z, nBase: nB, nRecent: nR, reason: top && top.grew > 0.1 ? top : null };
-    if (delta <= -0.10 && z >= 2.5) issues.push(Object.assign(item, { suggestion: playbook(item.reason ? item.reason.reason : '') }));
-    else if (delta >= 0.10 && z <= -2.5) wins.push(item);
+function analyze(calls) {
+  const byPayer = {}; calls.forEach(c => { (byPayer[c.payer] = byPayer[c.payer] || []).push(c); });
+  const payers = Object.keys(byPayer).sort().map(name => {
+    const cs = byPayer[name], nodes = {}, key = p => p.join(' > ');
+    cs.forEach(c => { for (let d = 0; d < c.path.length; d++) { const k = key(c.path.slice(0, d + 1)); const n = nodes[k] = nodes[k] || { key: k, name: c.path[d], depth: d, parent: d ? key(c.path.slice(0, d)) : null, reached: 0, dropped: 0, reasons: {} }; n.reached++; if (d === c.path.length - 1 && c.outcome === 'drop') { n.dropped++; n.reasons[c.reason] = (n.reasons[c.reason] || 0) + 1; } } });
+    const list = Object.values(nodes).map(n => Object.assign(n, { dropRate: n.reached ? n.dropped / n.reached : 0, topReason: Object.keys(n.reasons).sort((a, b) => n.reasons[b] - n.reasons[a])[0] || '' }));
+    const done = cs.filter(c => c.outcome === 'done').length;
+    return { name, calls: cs.length, done, completion: done / cs.length, nodes: list, worst: list.filter(n => n.reached >= MIN_REACHED && n.dropped >= 5 && n.dropRate >= 0.12).sort((a, b) => b.dropped - a.dropped) };
   });
-  if (hasBaseline) { test(payers, 'payer'); test(cells.map(c => ({ customer: c.customer, workflow: c.workflow, payer: '', base: c.base, recent: c.recent, rateBase: c.rateBase, rateRecent: c.rateRecent })), 'workflow'); }
-  // A payer problem that explains a workflow-level drop should not be listed twice.
-  const payerKeys = new Set(issues.filter(i => i.level === 'payer').map(i => i.customer + '|' + i.workflow));
-  const cleaned = issues.filter(i => i.level === 'payer' || !payerKeys.has(i.customer + '|' + i.workflow));
-  const callsLost = i => { const p = i.level === 'payer' ? payers.find(x => x.customer === i.customer && x.workflow === i.workflow && x.payer === i.payer) : cells.find(x => x.customer === i.customer && x.workflow === i.workflow); return p ? Math.round((i.rateBase - i.rateRecent) * reached(p.recent)) : 0; };
-  cleaned.forEach(i => (i.callsLost = callsLost(i))); cleaned.sort((a, b) => b.callsLost - a.callsLost);
-  // overall
-  const tot = { all: blank(), recent: blank(), base: blank() }; calls.forEach(c => { tally(tot.all, c); const w = win(c); if (w) tally(tot[w], c); });
-  const byDay = {}; calls.forEach(c => { const o = byDay[c.day] = byDay[c.day] || blank(); tally(o, c); });
-  const days = Object.keys(byDay).map(Number).sort((a, b) => a - b).map(d => ({ day: dayStr(d), calls: byDay[d].calls, rate: rate(byDay[d]) }));
-  const labels = {}; calls.forEach(c => { const k = (c.rawOutcome || '(blank)') + '\u0001' + c.outcome; labels[k] = (labels[k] || 0) + 1; });
-  const outcomeLabels = Object.keys(labels).map(k => { const [raw, as] = k.split('\u0001'); return { raw, as, calls: labels[k] }; }).sort((a, b) => b.calls - a.calls);
-  const customers = [...new Set(calls.map(c => c.customer))].sort(); const workflows = [...new Set(calls.map(c => c.workflow))].sort();
-  return { delim, asOf: dayStr(asOf), recentFrom: dayStr(recentFrom), baseFrom: dayStr(baseFrom), hasBaseline, calls, cells, payers, issues: cleaned, wins, totals: tot, rate: rate(tot.all), rateRecent: rate(tot.recent), rateBase: rate(tot.base), days, customers, workflows, skipped: noDate, columns: Object.keys(col), outcomeLabels, rows: calls.length, agentMinutes: Math.round(tot.recent.doneSecs / 60) };
+  const all = [].concat(...payers.map(p => p.worst.map(w => Object.assign({ payer: p.name }, w)))).sort((a, b) => b.dropped - a.dropped);
+  const done = calls.filter(c => c.outcome === 'done').length;
+  return { total: calls.length, done, completion: calls.length ? done / calls.length : 0, payers, worst: all };
 }
+function whatIf(A, fixes, recover) {
+  // fixes: [{payer,key}] ; recover share of drops at those nodes that complete after the fix (an assumption the user sets)
+  const r = recover == null ? RECOVER : Math.min(Math.max(+recover, 0), 1); let gain = 0;
+  fixes.forEach(f => { const p = A.payers.find(x => x.name === f.payer), n = p && p.nodes.find(x => x.key === f.key); if (n) gain += n.dropped * r; });
+  return { before: A.completion, after: A.total ? (A.done + gain) / A.total : 0, recovered: Math.round(gain) };
+}
+function fixFor(node) { const r = REASONS[node.topReason]; return r ? { reason: node.topReason, label: r.label, fix: r.fix, prompt: r.prompt } : null; }
+function parseCalls(csv) {
+  const lines = String(csv || '').split(/\r?\n/).filter(l => l.trim()); if (lines.length < 2) return { error: 'The file needs a header row and at least one call.' };
+  const d = [',', '\t', ';', '|'].sort((a, b) => lines[0].split(b).length - lines[0].split(a).length)[0], norm = s => s.toLowerCase().replace(/[^a-z]/g, '');
+  const head = lines[0].split(d).map(norm), col = ns => head.findIndex(h => ns.includes(h));
+  const c = { id: col(['callid', 'id']), payer: col(['payer', 'plan', 'carrier']), path: col(['path', 'menupath', 'route']), out: col(['outcome', 'result', 'status']), why: col(['reason', 'dropreason', 'failurereason']) };
+  const miss = ['payer:a payer column', 'path:a path column (menu steps separated by >)', 'out:an outcome column'].filter(x => c[x.split(':')[0]] < 0).map(x => x.split(':')[1]);
+  if (miss.length) return { error: 'Missing ' + miss.join(', ') + '. Found: ' + lines[0] + '.' };
+  const calls = []; let skipped = 0, unknown = 0;
+  lines.slice(1).forEach((l, i) => { const p = l.split(d).map(s => s.trim().replace(/^"|"$/g, '')), path = (p[c.path] || '').split('>').map(s => s.trim()).filter(Boolean); if (!p[c.payer] || !path.length) { skipped++; return; }
+    const o = (p[c.out] || '').toLowerCase(), drop = /drop|fail|abandon|hang|no|incomplete/.test(o) && !/^(done|success|complete)/.test(o); let why = c.why >= 0 ? norm(p[c.why]) : ''; why = RIDS.find(r => why.includes(r)) || (/speech|understand|voice|recogni/.test(why) ? 'speech' : /hold|wait|timeout/.test(why) ? 'hold' : /missing|data|info|field/.test(why) ? 'missing' : /menu|option|wrong/.test(why) ? 'wrong' : /loop|repeat/.test(why) ? 'loop' : ''); if (drop && !why) { why = 'loop'; unknown++; }
+    calls.push({ id: (c.id >= 0 && p[c.id]) || 'U' + (i + 1), payer: p[c.payer], path, outcome: drop ? 'drop' : 'done', reason: drop ? why : '' }); });
+  if (!calls.length) return { error: 'No calls could be read.' }; if (new Set(calls.map(x => x.payer)).size > 12) return { error: 'More than 12 payers.' };
+  return { calls, skipped, unknown };
+}
+module.exports = { REASONS, RIDS, MIN_REACHED, RECOVER, makeSample, analyze, whatIf, fixFor, parseCalls,
+  prepare(body) { const rows = body && body.calls; if (!Array.isArray(rows) || !rows.length) return { error: 'Send the calls as a list: [id, payer, path, outcome, reason].' }; if (rows.length > 6000) return { error: 'The agent takes up to 6,000 calls.' };
+    const calls = []; for (const r of rows) { if (!Array.isArray(r) || r.length < 4 || !Array.isArray(r[2]) || !r[2].length) return { error: 'Each call needs an id, payer, path (a list of menu steps) and outcome.' }; calls.push({ id: String(r[0]), payer: String(r[1]), path: r[2].map(String), outcome: r[3] === 'drop' ? 'drop' : 'done', reason: r[3] === 'drop' && RIDS.includes(r[4]) ? r[4] : (r[3] === 'drop' ? 'loop' : '') }); }
+    const recover = body.recover == null ? RECOVER : Math.min(Math.max(+body.recover || 0, 0), 1); return { ctx: { calls, recover, rules: analyze(calls) } }; } };
 
-// Drill into one customer + workflow (+ optional payer): rate by week, reasons, payers.
-function drill(R, q) {
-  let cs = R.calls.filter(c => c.customer === q.customer && c.workflow === q.workflow && (!q.payer || c.payer === q.payer));
-  if (!cs.length) return null;
-  const weeks = {}; const end = Date.parse(R.asOf + 'T00:00:00Z');
-  cs.forEach(c => { const wk = Math.floor((end - c.day) / (7 * DAY)); const o = weeks[wk] = weeks[wk] || blank(); tally(o, c); });
-  const trend = Object.keys(weeks).map(Number).sort((a, b) => b - a).map(w => ({ weekEnding: dayStr(end - w * 7 * DAY), calls: weeks[w].calls, rate: rate(weeks[w]) }));
-  const reasons = {}; cs.forEach(c => { if (c.outcome === 'failed' || c.outcome === 'handoff') { const r = (c.outcome === 'failed' ? 'Failed: ' : 'Handoff: ') + (c.reason || 'no reason given'); const o = reasons[r] = reasons[r] || { reason: r, total: 0, recent: 0 }; o.total++; if (c.day >= Date.parse(R.recentFrom + 'T00:00:00Z')) o.recent++; } });
-  const sum = blank(); cs.forEach(c => tally(sum, c));
-  const ps = R.payers.filter(p => p.customer === q.customer && p.workflow === q.workflow).map(p => ({ payer: p.payer, calls: p.all.calls, rate: rate(p.all), rateRecent: p.rateRecent, rateBase: p.rateBase, nRecent: reached(p.recent) })).sort((a, b) => (a.rateRecent == null ? 2 : a.rateRecent) - (b.rateRecent == null ? 2 : b.rateRecent));
-  return { customer: q.customer, workflow: q.workflow, payer: q.payer || '', calls: sum.calls, rate: rate(sum), trend, reasons: Object.values(reasons).sort((a, b) => b.recent - a.recent || b.total - a.total).slice(0, 8), payers: q.payer ? [] : ps };
-}
-const pct = x => (x == null ? 'n/a' : Math.round(x * 100) + '%');
-function issueTitle(i) { return i.customer + ', ' + i.workflow.toLowerCase() + (i.payer ? ', ' + i.payer : '') + ': completion ' + (i.delta < 0 ? 'fell' : 'rose') + ' from ' + pct(i.rateBase) + ' to ' + pct(i.rateRecent); }
-
-// Customer-facing weekly note, built from the numbers.
-function customerNote(R, name) {
-  const cs = R.cells.filter(c => c.customer === name); if (!cs.length) return '';
-  const rec = blank(); cs.forEach(c => ['completed', 'handoff', 'failed', 'noanswer', 'other', 'calls', 'doneSecs'].forEach(k => (rec[k] += c.recent[k]))); const base = blank(); cs.forEach(c => ['completed', 'handoff', 'failed', 'noanswer', 'other', 'calls'].forEach(k => (base[k] += c.base[k])));
-  const iss = R.issues.filter(i => i.customer === name); const w = R.wins.filter(i => i.customer === name);
-  let m = 'Hi ' + name + ' team,\n\nHere is your AI agent summary for the week ending ' + R.asOf + '.\n\n';
-  m += 'Calls handled: ' + rec.calls + '. Completed without a person: ' + pct(rate(rec)) + (R.hasBaseline && rate(base) != null ? ' (the prior three weeks averaged ' + pct(rate(base)) + ')' : '') + '. About ' + Math.round(rec.doneSecs / 60) + ' minutes of call time handled by the agent.\n';
-  cs.slice().sort((a, b) => b.recent.calls - a.recent.calls).forEach(c => { if (c.recent.calls) m += '- ' + c.workflow + ': ' + c.recent.calls + ' calls, ' + pct(c.rateRecent) + ' completed\n'; });
-  if (iss.length) { m += '\nWhat we are working on:\n'; iss.forEach((i, n) => { m += (n + 1) + '. ' + (i.payer ? i.payer + ' ' : '') + i.workflow.toLowerCase() + ' completion dropped from ' + pct(i.rateBase) + ' to ' + pct(i.rateRecent) + (i.reason ? ', mostly "' + i.reason.reason + '"' : '') + '. Next step: ' + i.suggestion + '\n'; }); }
-  if (w.length) { m += '\nImproved:\n'; w.forEach(i => (m += '- ' + (i.payer ? i.payer + ' ' : '') + i.workflow.toLowerCase() + ': ' + pct(i.rateBase) + ' to ' + pct(i.rateRecent) + '\n')); }
-  if (!iss.length && !w.length) m += '\nNothing unusual this week.\n';
-  return m + '\nLet us know if you would like to review any of this on a call.\n\nThank you';
-}
-module.exports = { analyze, drill, customerNote, issueTitle, playbook, pct, OUTCOME_LABEL, reached, rate };
-
-return module.exports;})();
-const AgentKit=(function(){const module={exports:{}};const require=function(n){return /llm/.test(n)?{makeClient:function(){throw new Error("no model in the browser")}}:CallKit};'use strict';
-// An agent that reviews a week of AI phone-agent calls with tools and returns a ranked plan.
-// Runs on a server so the model key stays secret. Without a key, basePlan() gives a rule-based plan.
-const C = require('./calls');
-const { makeClient } = require('./llm');
-
-const pct = C.pct;
-const segKey = (i) => i.customer + ' | ' + i.workflow + (i.payer ? ' | ' + i.payer : '');
-function ownerFor(reason) {
-  const s = String(reason || '').toLowerCase();
-  if (/member|subscriber|id|not found|claim.*not/.test(s)) return 'Customer and Prosper deployment team';
-  if (/ivr|menu|speech|recogni|prompt/.test(s)) return 'Prosper product and engineering';
-  if (/down|unavailable|outage|time/.test(s)) return 'Prosper deployment team (check the payer)';
-  return 'Prosper deployment team';
-}
-// A short ticket written from the numbers. Call ids come from the export so engineering can listen to real calls.
-function ticket(R, i) {
-  const ids = R.calls.filter(c => c.customer === i.customer && c.workflow === i.workflow && (!i.payer || c.payer === i.payer) && (c.outcome === 'failed' || c.outcome === 'handoff') && c.day >= Date.parse(R.recentFrom + 'T00:00:00Z') && (!i.reason || c.reason === i.reason.reason)).slice(0, 5).map(c => c.id);
-  return {
-    title: C.issueTitle(i),
-    body: 'Customer: ' + i.customer + '\nWorkflow: ' + i.workflow + (i.payer ? '\nPayer: ' + i.payer : '') + '\nWindow: ' + R.recentFrom + ' to ' + R.asOf + ' compared with ' + R.baseFrom + ' to ' + R.recentFrom + '\n\nCompletion by the agent fell from ' + pct(i.rateBase) + ' (' + i.nBase + ' calls reached) to ' + pct(i.rateRecent) + ' (' + i.nRecent + ' calls reached). About ' + i.callsLost + ' more calls than usual needed a person or failed.' + (i.reason ? '\nThe reason that grew most: "' + i.reason.reason + '" (' + i.reason.count + ' calls, ' + pct(i.reason.recentShare) + ' of problem calls, up from ' + pct(i.reason.baseShare) + ').' : '\nNo single reason stands out.') + (ids.length ? '\n\nExample calls to review: ' + ids.join(', ') : '') + '\n\nSuggested first step: ' + i.suggestion,
-    owner: ownerFor(i.reason && i.reason.reason),
-  };
-}
-function basePlan(R) {
-  const actions = R.issues.map((i, n) => ({ priority: n + 1, title: (i.payer ? i.payer + ': ' : '') + i.workflow + ' for ' + i.customer, why: 'Completion fell from ' + pct(i.rateBase) + ' to ' + pct(i.rateRecent) + (i.reason ? '. The reason that grew most is "' + i.reason.reason + '".' : '.') + ' About ' + i.callsLost + ' extra calls needed a person or failed this week. ' + i.suggestion, owner: ownerFor(i.reason && i.reason.reason), customer: i.customer, workflow: i.workflow, payer: i.payer, callsLost: i.callsLost }));
-  return { headline: headline(R), actions, tickets: R.issues.slice(0, 6).map(i => ticket(R, i)), notes: R.customers.map(c => ({ customer: c, subject: 'Weekly AI agent summary for ' + c, body: C.customerNote(R, c) })), improved: R.wins.map(w => C.issueTitle(w)), source: 'rules' };
-}
-function headline(R) {
-  if (!R.hasBaseline) return 'This export covers less than a week, so there is nothing to compare yet. Overall completion is ' + pct(R.rate) + '.';
-  const n = R.issues.length; const lost = R.issues.reduce((a, i) => a + i.callsLost, 0);
-  return n ? n + (n === 1 ? ' segment slipped' : ' segments slipped') + ' this week, about ' + lost + ' extra calls needing a person or failing. Biggest: ' + C.issueTitle(R.issues[0]) + '.' : 'No segment dropped significantly this week. Overall completion is ' + pct(R.rateRecent) + ' against ' + pct(R.rateBase) + ' before.';
-}
-
-// ---- read-only tools ----
+;return module.exports})();
+const AGENT=(function(){const module={exports:{}};const exports=module.exports;const require=function(n){return /domain/.test(n)?DOMAIN:{makeClient:function(){throw new Error("no model in the browser")}}};'use strict';
+// The agent reads where calls drop off and picks which prompt fixes to make first. It can only choose nodes the rules flagged and
+// reasons actually seen at that node. Fix wording comes from a fixed table; every number is calculated by the server.
+const { makeClient } = require('./llm'); const D = require('./domain');
 const TOOLS = [
-  { name: 'get_summary', description: 'Overall completion this week vs the three weeks before, call counts, every customer and workflow, and the segments the system already flagged as dropped or improved.', input_schema: { type: 'object', properties: {} } },
-  { name: 'list_segments', description: 'Completion rate this week and before for each customer and workflow (and payer if payers=true). Optional filters.', input_schema: { type: 'object', properties: { customer: { type: 'string' }, workflow: { type: 'string' }, payers: { type: 'boolean' }, limit: { type: 'integer' } } } },
-  { name: 'drill_down', description: 'Weekly trend, failure and handoff reasons, and payer breakdown for one customer and workflow, optionally one payer.', input_schema: { type: 'object', properties: { customer: { type: 'string' }, workflow: { type: 'string' }, payer: { type: 'string' } }, required: ['customer', 'workflow'] } },
-  { name: 'sample_calls', description: 'Real call ids with date, outcome and reason, for a segment. Use to give engineering examples to listen to.', input_schema: { type: 'object', properties: { customer: { type: 'string' }, workflow: { type: 'string' }, payer: { type: 'string' }, outcome: { type: 'string', enum: ['failed', 'handoff', 'completed', 'noanswer'] }, since_days: { type: 'integer', description: 'Only calls in the last N days' }, limit: { type: 'integer' } }, required: ['customer', 'workflow'] } },
-  { name: 'submit_plan', description: 'Finish. Call exactly once after you have verified findings with the other tools.', input_schema: { type: 'object', properties: {
-    headline: { type: 'string', description: 'One or two sentences: how the deployment is doing and the most important thing to do' },
-    answer: { type: 'string', description: 'If the user asked a question, the direct answer in plain language' },
-    actions: { type: 'array', items: { type: 'object', properties: { title: { type: 'string' }, why: { type: 'string', description: 'What changed, with numbers you checked, and the most likely cause' }, owner: { type: 'string' }, customer: { type: 'string' }, workflow: { type: 'string' }, payer: { type: 'string' } }, required: ['title', 'why', 'owner', 'customer', 'workflow'] } } }, required: ['headline', 'actions'] } },
+  { name: 'get_summary', description: 'Total calls, completion rate, and each payer with its completion rate and flagged problem steps.', input_schema: { type: 'object', properties: {} } },
+  { name: 'get_step', description: 'Detail for one menu step: calls that reached it, calls that stopped there, and the reasons seen.', input_schema: { type: 'object', properties: { payer: { type: 'string' }, step: { type: 'string', description: 'The step key from get_summary.' } }, required: ['payer', 'step'] } },
+  { name: 'simulate_fix', description: 'Completion rate if the chosen steps were fixed, assuming a share of the stopped calls then complete.', input_schema: { type: 'object', properties: { steps: { type: 'array', items: { type: 'object', properties: { payer: { type: 'string' }, step: { type: 'string' } } } } }, required: ['steps'] } },
+  { name: 'submit_plan', description: 'Submit the plan once. "fixes" is an ordered list of {payer, step, reason}, with reason one of: ' + D.RIDS.join(', ') + ', and it must be a reason seen at that step. "summary" is one plain sentence. If a question was asked, put the answer in "answer".', input_schema: { type: 'object', properties: { fixes: { type: 'array', items: { type: 'object', properties: { payer: { type: 'string' }, step: { type: 'string' }, reason: { type: 'string' } } } }, summary: { type: 'string' }, answer: { type: 'string' } }, required: ['fixes', 'summary'] } },
 ];
-const findSeg = (R, a) => R.cells.find(c => c.customer.toLowerCase() === String(a.customer || '').toLowerCase() && c.workflow.toLowerCase() === String(a.workflow || '').toLowerCase());
-const lite = x => (x == null ? null : Math.round(x * 1000) / 10);
-function runTool(name, a, R) {
-  a = a || {};
-  if (name === 'get_summary') return { window_this_week: R.recentFrom + ' to ' + R.asOf, comparison: R.hasBaseline ? R.baseFrom + ' to ' + R.recentFrom : 'none, export is too short', calls: R.rows, completion_pct_all_time: lite(R.rate), completion_pct_this_week: lite(R.rateRecent), completion_pct_before: lite(R.rateBase), customers: R.customers, workflows: R.workflows, flagged_drops: R.issues.map(i => ({ customer: i.customer, workflow: i.workflow, payer: i.payer || undefined, before_pct: lite(i.rateBase), now_pct: lite(i.rateRecent), extra_calls_lost: i.callsLost, top_reason: i.reason ? i.reason.reason : undefined })), flagged_improvements: R.wins.map(i => ({ customer: i.customer, workflow: i.workflow, payer: i.payer || undefined, before_pct: lite(i.rateBase), now_pct: lite(i.rateRecent) })), note: 'Rates exclude calls that went to voicemail or no answer. A segment is only flagged when both windows have 25+ reached calls and the drop is statistically clear.' };
-  if (name === 'list_segments') { const lim = Math.min(Math.max(+a.limit || 30, 1), 50); let rows = a.payers ? R.payers : R.cells; rows = rows.filter(r => (!a.customer || r.customer.toLowerCase() === String(a.customer).toLowerCase()) && (!a.workflow || r.workflow.toLowerCase() === String(a.workflow).toLowerCase())); return { total_matching: rows.length, shown: Math.min(rows.length, lim), segments: rows.slice(0, lim).map(r => ({ customer: r.customer, workflow: r.workflow, payer: r.payer || undefined, calls_this_week: r.recent.calls, completion_pct_this_week: lite(r.rateRecent), completion_pct_before: lite(r.rateBase), reached_this_week: C.reached(r.recent) })) }; }
-  if (name === 'drill_down') { const d = C.drill(R, a); if (!d) return { error: 'No calls for that customer and workflow. Use names exactly as in get_summary.' }; return { customer: d.customer, workflow: d.workflow, payer: d.payer || undefined, calls: d.calls, weekly_completion: d.trend.map(t => ({ week_ending: t.weekEnding, calls: t.calls, completion_pct: lite(t.rate) })), reasons_for_failed_or_handoff: d.reasons, payers: d.payers.map(p => ({ payer: p.payer, completion_pct_this_week: lite(p.rateRecent), completion_pct_before: lite(p.rateBase), reached_this_week: p.nRecent })) }; }
-  if (name === 'sample_calls') { const since = a.since_days ? Date.parse(R.asOf + 'T00:00:00Z') - (+a.since_days - 1) * 864e5 : -Infinity; let l = R.calls.filter(c => c.customer.toLowerCase() === String(a.customer || '').toLowerCase() && c.workflow.toLowerCase() === String(a.workflow || '').toLowerCase() && (!a.payer || c.payer.toLowerCase() === String(a.payer).toLowerCase()) && (!a.outcome || c.outcome === a.outcome) && c.day >= since); const lim = Math.min(Math.max(+a.limit || 8, 1), 15); return { total_matching: l.length, shown: Math.min(l.length, lim), calls: l.slice(-lim).map(c => ({ call_id: c.id, date: new Date(c.day).toISOString().slice(0, 10), payer: c.payer || undefined, outcome: c.rawOutcome, reason: c.reason || undefined })) }; }
-  return { error: 'Unknown tool ' + name };
-}
-const SYSTEM = `You are a deployment analyst for a company that runs AI phone agents for healthcare billing teams (eligibility checks, claim status, prior authorization). A product manager has loaded a call export. Work out which customer workflows got worse or better this week, why, and what to do first.
+const SYSTEM = `You help an operations lead improve an AI phone agent that calls health plan phone systems to check claims, eligibility and authorizations. You decide which prompt fixes to make first.
 
 Rules:
-- Use the tools to check facts before you state them. Never invent customers, workflows, payers, call ids, rates or counts.
-- Say what changed (before and after rates, calls affected) and the most likely cause from the failure reasons. If the data does not show a cause, say so. Do not guess at causes the reasons do not support.
-- Rank actions by extra calls lost, biggest first. Name an owner: the customer, the Prosper deployment team, or Prosper product and engineering.
-- Tickets and customer notes are generated for you from the data, so do not write them.
-- Plain language, no jargon, no exclamation marks.
-- Finish by calling submit_plan once. If the user asked a question, put the direct answer in "answer".`;
-
+- Read the summary and the steps with the tools before you decide. Simulate before you choose.
+- Choose only steps the summary flags, and only a reason that was seen at that step.
+- Put the step that loses the most calls first.
+- The recovery share is an assumption, not a measurement. Say so if asked how sure the numbers are.
+- Plain language, no exclamation marks. Finish by calling submit_plan once.`;
+function find(rules, payer, key) { const p = rules.payers.find(x => x.name === payer); const n = p && p.nodes.find(x => x.key === key); return n ? { p, n } : null; }
+function runTool(name, input, ctx) {
+  const R = ctx.rules;
+  if (name === 'get_summary') return { total_calls: R.total, completion: Math.round(R.completion * 1000) / 10, payers: R.payers.map(p => ({ payer: p.name, calls: p.calls, completion: Math.round(p.completion * 1000) / 10, problem_steps: p.worst.map(w => ({ step: w.key, reached: w.reached, stopped: w.dropped, stop_rate: Math.round(w.dropRate * 100), top_reason: w.topReason })) })) };
+  if (name === 'get_step') { const f = find(R, String(input.payer), String(input.step)); return f ? { payer: f.p.name, step: f.n.key, reached: f.n.reached, stopped: f.n.dropped, reasons: f.n.reasons } : { error: 'No such step. Use a step key from get_summary.' }; }
+  if (name === 'simulate_fix') { const fx = (Array.isArray(input.steps) ? input.steps : []).map(s => ({ payer: String(s.payer), key: String(s.step) })).filter(s => find(R, s.payer, s.key)); const w = D.whatIf(R, fx, ctx.recover); return { fixed_steps: fx.length, completion_before: Math.round(w.before * 1000) / 10, completion_after: Math.round(w.after * 1000) / 10, calls_recovered: w.recovered, assumption: 'Half of the stopped calls at those steps complete after the fix.'.replace('Half', Math.round(ctx.recover * 100) + '%').replace(' of', ' of') }; }
+  return { error: 'Unknown tool.' };
+}
+const describe = (n, i, o) => n === 'get_summary' ? 'Read ' + (o.payers || []).length + ' payers, ' + o.total_calls + ' calls' : n === 'get_step' ? 'Looked at ' + (i.step || '?') : n === 'simulate_fix' ? 'Tried ' + (o.fixed_steps || 0) + ' fixes: ' + (o.completion_before || 0) + '% → ' + (o.completion_after || 0) + '%' : n;
+function assemble(ctx, picks, source, summary, answer) {
+  const R = ctx.rules, fixes = picks.map(x => { const f = find(R, x.payer, x.key), r = D.REASONS[x.reason]; return { payer: x.payer, key: x.key, name: f.n.name, path: f.n.key, reached: f.n.reached, stopped: f.n.dropped, rate: f.n.dropRate, reason: x.reason, label: r.label, fix: r.fix, prompt: r.prompt, recover: Math.round(f.n.dropped * ctx.recover) }; });
+  const w = D.whatIf(R, picks.map(x => ({ payer: x.payer, key: x.key })), ctx.recover);
+  return { source, fixes, before: w.before, after: w.after, recovered: w.recovered, recoverShare: ctx.recover, summary, answer };
+}
+function seen(n, r) { return D.RIDS.includes(r) && n.reasons[r] > 0; }
+function build(ctx, sub, source) {
+  sub = sub || {}; const R = ctx.rules, picks = [], used = {};
+  (Array.isArray(sub.fixes) ? sub.fixes : []).forEach(x => { const flagged = R.worst.find(w => w.payer === String(x.payer) && w.key === String(x.step)); if (!flagged) return; const id = flagged.payer + '|' + flagged.key; if (used[id]) return; used[id] = 1; picks.push({ payer: flagged.payer, key: flagged.key, reason: seen(flagged, x.reason) ? x.reason : flagged.topReason }); });
+  return assemble(ctx, picks.slice(0, 6), source, String(sub.summary || '').slice(0, 300), String(sub.answer || '').slice(0, 500));
+}
+function basePlan(ctx) { return assemble(ctx, ctx.rules.worst.slice(0, 4).map(w => ({ payer: w.payer, key: w.key, reason: w.topReason })), 'rules', '', ''); }
 async function runAgent(o) {
-  const R = o.result; const maxTurns = o.maxTurns || 8;
-  const client = o.client || makeClient(o.llm || { provider: 'anthropic', key: o.apiKey, base: (o.baseUrl || 'https://api.anthropic.com').replace(/\/$/, ''), model: o.model || 'claude-sonnet-5-5', label: 'anthropic' }, { fetchImpl: o.fetchImpl, sleep: o.sleep });
-  const first = (o.question ? 'Question from the product manager: ' + String(o.question).slice(0, 500) + '\n\nInvestigate with the tools, answer it, and still include the ranked actions.' : 'Review this call export and give me the plan for this week.') + '\n\nStarting summary (verify details with the tools before you rely on them):\n' + JSON.stringify(runTool('get_summary', {}, R));
-  client.start(SYSTEM, TOOLS, first);
-  const trace = []; let plan = null; const usage = { input: 0, output: 0 };
-  for (let turn = 0; turn < maxTurns && !plan; turn++) {
-    const r = await client.step(); usage.input += r.usage.input; usage.output += r.usage.output;
-    if (!r.calls.length) { client.nudge('Call submit_plan now with your findings.'); continue; }
+  const ctx = o.ctx, client = o.client || makeClient(o.llm, { fetchImpl: o.fetchImpl, sleep: o.sleep }), maxTurns = o.maxTurns || 9;
+  client.start(SYSTEM, TOOLS, ctx.rules.total + ' calls to ' + ctx.rules.payers.length + ' payers have been grouped by menu path.\n\n' + (o.question ? 'Question from the operations lead: ' + String(o.question).slice(0, 400) + '\n\n' : '') + 'Read the summary and the problem steps with the tools, simulate before you choose, then submit your plan.');
+  const trace = [], usage = { input: 0, output: 0 }; let sub = null;
+  for (let t = 0; t < maxTurns && !sub; t++) {
+    const x = await client.step(); usage.input += x.usage.input; usage.output += x.usage.output;
+    if (!x.calls.length) { client.nudge('Call submit_plan now.'); continue; }
     const results = [];
-    for (const c of r.calls) {
-      if (c.name === 'submit_plan') { plan = c.input || {}; trace.push({ tool: 'submit_plan', note: 'Plan submitted' }); results.push({ id: c.id, content: 'Received.' }); continue; }
-      const out = runTool(c.name, c.input, R); trace.push({ tool: c.name, input: c.input || {}, note: describe(c.name, c.input || {}, out) });
-      results.push({ id: c.id, content: JSON.stringify(out).slice(0, 5000) });
+    for (const c of x.calls) {
+      if (c.name === 'submit_plan') { sub = c.input || {}; trace.push({ tool: 'submit_plan', note: 'Plan submitted' }); results.push({ id: c.id, content: 'Received.' }); continue; }
+      const out = runTool(c.name, c.input || {}, ctx); trace.push({ tool: c.name, input: c.input || {}, note: describe(c.name, c.input || {}, out) }); results.push({ id: c.id, content: JSON.stringify(out).slice(0, 4500) });
     }
     client.addResults(results);
   }
-  if (!plan) { const b = basePlan(R); b.note = 'The agent did not finish, so this is the rule-based plan.'; return { plan: b, trace, usage }; }
-  return { plan: clean(plan, R), trace, usage, model: client.label };
+  if (!sub) { const b = basePlan(ctx); b.note = 'The agent did not finish, so this is the rule-based plan.'; return { plan: b, trace, usage }; }
+  return { plan: build(ctx, sub, 'agent'), trace, usage, model: client.label };
 }
-function describe(n, a, out) {
-  if (out.error) return 'No result';
-  if (n === 'get_summary') return 'Read the weekly summary';
-  if (n === 'list_segments') return 'Compared ' + out.shown + ' ' + (a.payers ? 'payer ' : '') + 'segments' + (a.customer ? ' for ' + a.customer : '');
-  if (n === 'drill_down') return 'Drilled into ' + out.customer + ', ' + String(out.workflow).toLowerCase() + (out.payer ? ', ' + out.payer : '');
-  if (n === 'sample_calls') return 'Pulled ' + out.shown + ' of ' + out.total_matching + ' example calls';
-  return n;
-}
-// The model proposes; the server checks. Unknown segments are dropped and counts come from the data.
-function clean(p, R) {
-  const str = (v, n) => String(v == null ? '' : v).slice(0, n); const lc = s => String(s || '').toLowerCase();
-  const actions = [];
-  (Array.isArray(p.actions) ? p.actions : []).slice(0, 12).forEach(a => {
-    const cell = findSeg(R, a); if (!cell) return;
-    const payer = a.payer ? (R.payers.find(x => x.customer === cell.customer && x.workflow === cell.workflow && lc(x.payer) === lc(a.payer)) || {}).payer || '' : '';
-    const issue = R.issues.find(i => i.customer === cell.customer && i.workflow === cell.workflow && (i.payer || '') === payer) || R.issues.find(i => i.customer === cell.customer && i.workflow === cell.workflow);
-    actions.push({ title: str(a.title, 140), why: str(a.why, 600), owner: str(a.owner, 80), customer: cell.customer, workflow: cell.workflow, payer, callsLost: issue ? issue.callsLost : 0, flagged: !!issue });
-  });
-  actions.sort((a, b) => b.callsLost - a.callsLost); actions.forEach((a, i) => (a.priority = i + 1));
-  return { headline: str(p.headline, 400), answer: p.answer ? str(p.answer, 1500) : '', actions, tickets: R.issues.slice(0, 6).map(i => ticket(R, i)), notes: R.customers.map(c => ({ customer: c, subject: 'Weekly AI agent summary for ' + c, body: C.customerNote(R, c) })), improved: R.wins.map(w => C.issueTitle(w)), source: 'agent' };
-}
-module.exports = { runAgent, basePlan, runTool, TOOLS, clean, headline, ticket };
+module.exports = { TOOLS, SYSTEM, runTool, basePlan, build, runAgent };
 
-return module.exports;})();
-const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pct=x=>x==null?'n/a':Math.round(x*100)+'%';
-const COL={completed:'#2B7A74',handoff:'#DDA43A',failed:'#C8401F',noanswer:'#D3D8DB',other:'#B7BFC4'};
-const ORDER=['completed','handoff','failed','other','noanswer'];
-let R=null,TEXT='',PLAN=null,SEL=0,agentCfg={enabled:false,needsCode:false,static:true};
-function apiBase(){let b=(window.APP_CONFIG&&APP_CONFIG.apiBase)||'';const q=new URLSearchParams(location.search).get('api');try{if(q){localStorage.setItem('apiBase',q)}if(!b)b=localStorage.getItem('apiBase')||''}catch(e){if(q)b=q}return (q||b).replace(/\/$/,'')}
-let API=apiBase();
-function showErr(m){const e=$('err');e.textContent=m;e.style.display='block'}
-async function run(text){
-  $('err').style.display='none';const r=CallKit.analyze(text,{});
-  if(r.error){showErr(r.error);return}
-  R=r;TEXT=text;PLAN=AgentKit.basePlan(R);SEL=R.issues.length?1:0;draw();$('start').style.display='none';$('res').style.display='block';window.scrollTo(0,0);
-}
-$('sample').onclick=async()=>{try{const r=await fetch('samples/sample-calls.csv');if(!r.ok)throw 0;run(await r.text())}catch(e){showErr('The sample could not be loaded. Upload a file instead.')}};
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(run);e.target.value=''};
-const dz=$('drop');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over')}));
-dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)f.text().then(run)});
-$('again').onclick=()=>{R=null;$('res').style.display='none';$('start').style.display='block';$('planout').innerHTML='';$('steps').innerHTML='';window.scrollTo(0,0)};
+;return module.exports})();
 
-/* ---- the call tape: one square per call, one column per day ---- */
-function tape(calls,o){
-  o=o||{};const DAY=864e5,end=o.end,days=28,start=end-27*DAY,W=1056,L=0,top=8,bot=26,pw=W-L;
-  const by=[];for(let i=0;i<days;i++)by.push({completed:0,handoff:0,failed:0,other:0,noanswer:0,n:0});
-  calls.forEach(c=>{const i=Math.round((c.day-start)/DAY);if(i>=0&&i<days){by[i][c.outcome]++;by[i].n++}});
-  const maxN=Math.max.apply(null,by.map(d=>d.n).concat([1])),colw=pw/days;let g='',H;
-  const bandX=colw*21;
-  if(maxN>60){ // too many calls for squares: proportional columns
-    H=230;const ph=H-top-bot;g+='<rect x="'+bandX+'" y="0" width="'+(pw-bandX)+'" height="'+(H-bot+4)+'" fill="#E7F2EF"/>';
-    by.forEach((d,i)=>{let y=top+ph;if(!d.n)return;ORDER.forEach(k=>{const h=ph*d[k]/d.n;if(h<=0)return;y-=h;g+='<rect x="'+(i*colw+3)+'" y="'+y.toFixed(1)+'" width="'+(colw-6)+'" height="'+Math.max(h-1,.5).toFixed(1)+'" fill="'+COL[k]+'"/>'})});
-  }else{
-    let c=1,s,rows;for(c=1;c<=5;c++){s=Math.floor((colw-6)/c)-2;rows=Math.ceil(maxN/c);if(rows*(s+2)<=200&&s>=5)break}
-    s=Math.max(Math.min(Math.floor((colw-6)/c)-2,Math.floor(200/rows)-2),4);const ph=rows*(s+2);H=ph+top+bot;
-    g+='<rect x="'+bandX+'" y="0" width="'+(pw-bandX)+'" height="'+(H-bot+4)+'" fill="#E7F2EF"/>';
-    const gw=c*(s+2)-2;
-    by.forEach((d,i)=>{let k=0;const x0=i*colw+(colw-gw)/2;ORDER.forEach(key=>{for(let j=0;j<d[key];j++){const cx=k%c,ry=Math.floor(k/c);g+='<rect x="'+(x0+cx*(s+2)).toFixed(1)+'" y="'+(top+ph-(ry+1)*(s+2)+2).toFixed(1)+'" width="'+s+'" height="'+s+'" rx="1.5" fill="'+COL[key]+'"/>';k++}})});
-  }
-  [0,7,14,21,27].forEach(i=>{const dt=new Date(start+i*DAY).toISOString().slice(5,10).replace('-','/');g+='<text x="'+(i*colw+colw/2)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===27?'end':'middle')+'"'+(i===0?' dx="-'+(colw/2-1)+'"':'')+(i===27?' dx="'+(colw/2-1)+'"':'')+'>'+dt+'</text>'});
-  g+='<text x="'+(bandX+4)+'" y="'+(H-bot+18)+'" style="fill:#2B7A74;font-weight:600"></text>';
-  return {svg:'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="One square per call, by day">'+g+'</svg>',tot:by.reduce((a,d)=>{ORDER.forEach(k=>a[k]+=d[k]);return a},{completed:0,handoff:0,failed:0,other:0,noanswer:0})};
-}
-function legend(t){const L={completed:'Completed by the agent',handoff:'Handed to a person',failed:'Failed',noanswer:'Voicemail or no answer'};return ['completed','handoff','failed','noanswer'].map(k=>'<span><i style="background:'+COL[k]+'"></i>'+L[k]+' <span class="num">'+t[k]+'</span></span>').join('')}
-function demoTape(){ // illustration only: invented records for one segment; the shape differs per tool
-  let h=7;for(const ch of 'deployment-health')h=(h*31+ch.charCodeAt(0))>>>0;let s=h||11;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};
-  const end=Date.UTC(2026,11,8),DAY=864e5,calls=[],onset=22+Math.floor(r()*4),base=.82+r()*.08,after=.34+r()*.16,vol=8+Math.floor(r()*5);
-  for(let d=0;d<28;d++){const wk=[0,6].includes(new Date(end-(27-d)*DAY).getUTCDay());const n=Math.round((wk?3:vol)*(.85+r()*.3));for(let i=0;i<n;i++){const bad=d>=onset;const u=r();const o=u<.05?'noanswer':r()<(bad?after:base)?'completed':(r()<(bad?.8:.5)?'failed':'handoff');calls.push({day:end-(27-d)*DAY,outcome:o})}}
-  let svg=tape(calls,{end}).svg;
-  if(true){const m=/viewBox="0 0 (\d+) (\d+)"/.exec(svg),W=+m[1],H=+m[2],x=W/28*onset+(W/28)/2,dt=new Date(end-(27-onset)*DAY).toISOString().slice(5,10).replace('-','/');
-    svg=svg.replace(m[0],'viewBox="0 0 '+W+' '+(H+34)+'"').replace('</svg>','<line x1="'+x+'" y1="'+(H-24)+'" x2="'+x+'" y2="'+(H+6)+'" stroke="'+COL.failed+'" stroke-width="1.5"/><text x="'+x+'" y="'+(H+26)+'" text-anchor="'+(x>W-300?'end':'start')+'" style="fill:'+COL.failed+';font-weight:600;font-size:15px">'+dt+': '+'Payer changes its phone menu'.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text></svg>');}
-  $('demotape').innerHTML=svg;
-}
-
-function segs(){const o=[{t:'All calls',f:()=>true}];R.issues.forEach(i=>o.push({t:(i.payer?i.payer+' · ':'')+i.workflow+' · '+i.customer,cls:'bad',f:c=>c.customer===i.customer&&c.workflow===i.workflow&&(!i.payer||c.payer===i.payer),i}));R.wins.forEach(i=>o.push({t:(i.payer?i.payer+' · ':'')+i.workflow+' · '+i.customer,cls:'good',f:c=>c.customer===i.customer&&c.workflow===i.workflow&&(!i.payer||c.payer===i.payer),i}));return o}
-let OTHER=[];
-function drawTape(){
-  const S=segs();const chips=S.map((x,i)=>'<button class="chip '+(x.cls||'')+'" aria-pressed="'+(i===SEL)+'" data-s="'+i+'">'+esc(i===0?x.t:x.t.split(' · ').slice(0,2).join(' · '))+'</button>').join('');
-  OTHER=R.cells.slice().sort((a,b)=>b.calls-a.calls).map(c=>({t:c.customer+' · '+c.workflow,f:k=>k.customer===c.customer&&k.workflow===c.workflow}));
-  $('chips').innerHTML=chips+'<select id="segsel" aria-label="Any customer workflow"><option value="">Any customer workflow</option>'+OTHER.map((o,i)=>'<option value="'+i+'">'+esc(o.t)+'</option>').join('')+'</select>';
-  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{SEL=+b.dataset.s;drawTape()});
-  $('segsel').onchange=e=>{if(e.target.value==='')return;SEL=-1-(+e.target.value);drawTape();$('segsel').value=String(-1-SEL)};
-  const cur=SEL>=0?S[SEL]:OTHER[-1-SEL];if(SEL<0)$('segsel').value=String(-1-SEL);
-  const end=Date.parse(R.asOf+'T00:00:00Z');const cs=R.calls.filter(cur.f);const t=tape(cs,{end});
-  $('chart').innerHTML=t.svg;$('legend').innerHTML=legend(t.tot);
-  $('tapetitle').textContent=cur.t;const i=cur.i;
-  $('tapesub').textContent=i?pct(i.rateBase)+' completed before, '+pct(i.rateRecent)+' this week':(cs.length.toLocaleString()+' calls in 28 days');
-}
-function draw(){
-  $('when').textContent='Week ending '+R.asOf+(R.hasBaseline?', compared with '+R.baseFrom+' to '+R.recentFrom:'')+' · '+R.rows.toLocaleString()+' calls read'+(R.skipped?', '+R.skipped+' skipped (no readable date)':'');
-  $('headline').textContent=PLAN.headline;
-  const T=R.totals,rc=T.recent,bs=T.base;const hr=x=>x.calls?x.handoff/(x.completed+x.handoff+x.failed+x.other||1):null;
-  const dl=(a,b,good)=>{if(a==null||b==null||!R.hasBaseline)return '<div class="c">&nbsp;</div>';const d=Math.round((a-b)*100);const cls=d===0?'':((d>0)===good?'up':'down');return '<div class="c '+cls+'">'+(d>0?'+':'')+d+' points vs the 3 weeks before</div>'};
-  $('tiles').innerHTML=
-   '<div class="tile"><div class="l">Calls this week</div><div class="v num">'+rc.calls.toLocaleString()+'</div><div class="c">'+(R.hasBaseline?'about '+Math.round(bs.calls/3).toLocaleString()+' a week before':'')+'&nbsp;</div></div>'+
-   '<div class="tile"><div class="l">Completed by the agent</div><div class="v num">'+pct(R.rateRecent)+'</div>'+dl(R.rateRecent,R.rateBase,true)+'</div>'+
-   '<div class="tile"><div class="l">Handed to a person</div><div class="v num">'+pct(hr(rc))+'</div>'+dl(hr(rc),hr(bs),false)+'</div>'+
-   '<div class="tile"><div class="l">Segments that slipped</div><div class="v num">'+R.issues.length+'</div><div class="c">'+(R.wins.length?R.wins.length+' improved':'none improved')+'</div></div>';
-  drawTape();drawIssues();drawGrid();drawOuts();agentUI();drawRead();
-}
-function drawIssues(){
-  let h='<h3>What changed</h3><p class="sub">Only segments with enough calls in both periods and a drop that is unlikely to be chance.</p>';
-  if(!R.hasBaseline)h+='<div class="none">This export covers less than a week of history, so there is nothing to compare yet. Export four weeks to see changes.</div>';
-  else if(!R.issues.length)h+='<div class="none">No customer workflow or payer dropped clearly this week.</div>';
-  R.issues.forEach((i,n)=>{
-    h+='<div class="issue find" id="iss'+n+'"><div class="pair num"><span class="a">'+Math.round(i.rateBase*100)+'%</span><span class="ar">&rarr;</span><span class="b">'+Math.round(i.rateRecent*100)+'%</span><small>completed, about '+i.callsLost+' extra calls lost</small></div>'+
-    '<div><h4>'+esc(i.payer?i.payer+' · '+i.workflow:i.workflow)+'</h4><div class="where">'+esc(i.customer)+'</div>'+
-    '<p>'+(i.reason?'<span class="k">What grew:</span> '+esc(i.reason.reason)+', '+pct(i.reason.recentShare)+' of problem calls now against '+pct(i.reason.baseShare)+' before.':'<span class="k">No single failure reason stands out.</span>')+'</p>'+
-    '<p><span class="k">Next step:</span> '+esc(i.suggestion)+'</p>'+
-    '<div class="row"><button class="lnk" data-i="'+n+'" data-a="tape">Show on the tape</button><button class="lnk" data-i="'+n+'" data-a="drill">Investigate</button><button class="lnk" data-i="'+n+'" data-a="ticket">Show ticket</button></div></div>'+
-    '<div class="tk" id="tk'+n+'"></div><div class="drill" id="dr'+n+'"></div></div>';
-  });
-  R.wins.forEach(w=>{h+='<div class="win">Improved: '+esc(CallKit.issueTitle(w))+'.</div>'});
-  $('issues').innerHTML=h;
-  $('issues').querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=+b.dataset.i,a=b.dataset.a;if(a==='drill')toggleDrill(n);else if(a==='ticket')toggleTicket(n);else{SEL=n+1;drawTape();$('chips').scrollIntoView({behavior:'smooth',block:'center'})}});
-}
-function toggleTicket(n){const t=$('tk'+n);if(t.style.display==='block'){t.style.display='none';return}const k=AgentKit.ticket(R,R.issues[n]);t.textContent=k.title+'\n\n'+k.body+'\n\nSuggested owner: '+k.owner;t.style.display='block'}
-function toggleDrill(n){
-  const d=$('dr'+n);if(d.style.display==='grid'||d.style.display==='block'){d.style.display='none';return}
-  const i=R.issues[n];const x=CallKit.drill(R,{customer:i.customer,workflow:i.workflow,payer:i.payer});
-  let h='<div class="dg"><div><h5>By week</h5><table><tr><th>Week ending</th><th class="r">Calls</th><th class="r">Completed</th></tr>'+x.trend.map(t=>'<tr><td class="num">'+t.weekEnding+'</td><td class="r num">'+t.calls+'</td><td class="r num">'+pct(t.rate)+'</td></tr>').join('')+'</table></div>';
-  h+='<div><h5>Why calls failed or were handed off</h5><table><tr><th>Reason</th><th class="r">This week</th><th class="r">All</th></tr>'+x.reasons.map(r=>'<tr><td>'+esc(r.reason)+'</td><td class="r num">'+r.recent+'</td><td class="r num">'+r.total+'</td></tr>').join('')+'</table></div>';
-  h+='<div><h5>'+(i.payer?'Payer':'Payers in this workflow')+'</h5>'+(x.payers.length?'<table><tr><th>Payer</th><th class="r">Now</th><th class="r">Before</th></tr>'+x.payers.map(p=>'<tr><td>'+esc(p.payer)+'</td><td class="r num">'+pct(p.rateRecent)+'</td><td class="r num">'+pct(p.rateBase)+'</td></tr>').join('')+'</table>':'<p class="k">This view is already one payer.</p>')+'</div></div>';
-  d.innerHTML=h;d.style.display='block';
-}
-function drawGrid(){
-  let h='<table><tr><th>Customer</th><th>Workflow</th><th class="r">Calls this week</th><th>Completed now</th><th class="r">Change</th></tr>';
-  R.cells.slice().sort((a,b)=>a.customer.localeCompare(b.customer)||a.workflow.localeCompare(b.workflow)).forEach(c=>{
-    const d=c.rateRecent!=null&&c.rateBase!=null?Math.round((c.rateRecent-c.rateBase)*100):null;const col=d!=null&&d<=-5?'var(--fail)':'var(--done)';
-    h+='<tr><td>'+esc(c.customer)+'</td><td>'+esc(c.workflow)+'</td><td class="r num">'+c.recent.calls+'</td><td class="num"><span class="bar" style="width:'+Math.round((c.rateRecent||0)*90)+'px;background:'+col+'"></span>'+pct(c.rateRecent)+'</td><td class="r num">'+(d==null?'<span class="delta f">n/a</span>':'<span class="delta '+(d<=-5?'d':d>=5?'u':'f')+'">'+(d>0?'+':'')+d+' points</span>')+'</td></tr>'});
-  $('grid').innerHTML=h+'</table>';
-}
-function drawOuts(){
-  let h='<div class="row" style="margin:0;align-items:center"><label for="cust" class="k">Customer</label><select id="cust">'+R.customers.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join('')+'</select><button class="lnk" id="cpn">Copy note</button></div><div class="note" id="note"></div>';
-  h+='<h5 class="s">Engineering tickets</h5>';
-  if(!PLAN.tickets.length)h+='<p class="k">Nothing flagged, so no tickets.</p>';
-  PLAN.tickets.forEach((t,i)=>{h+='<div class="act"><div class="t">'+esc(t.title)+'</div><div class="o">Suggested owner: '+esc(t.owner)+'</div><div class="row" style="margin-top:8px"><button class="lnk" data-t="'+i+'">Copy ticket</button></div></div>'});
-  $('outs').innerHTML=h;const show=()=>{$('note').textContent=PLAN.notes[+$('cust').value].body};$('cust').onchange=show;show();
-  const cp=(txt,b)=>{navigator.clipboard.writeText(txt).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1400)},()=>{})};
-  $('cpn').onclick=e=>cp($('note').textContent,e.target);
-  $('outs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=PLAN.tickets[+b.dataset.t];cp(t.title+'\n\n'+t.body+'\n\nSuggested owner: '+t.owner,b)});
-}
-function drawRead(){
-  $('read').innerHTML='<summary>How the file was read</summary><div class="pad"><p>Columns found: '+esc(R.columns.join(', '))+'. Delimiter: '+(R.delim==='\t'?'tab':R.delim==='|'?'pipe':R.delim===';'?'semicolon':'comma')+'.</p><table><tr><th>Outcome in your file</th><th>Read as</th><th class="r">Calls</th></tr>'+R.outcomeLabels.map(o=>'<tr><td>'+esc(o.raw)+'</td><td>'+esc(CallKit.OUTCOME_LABEL[o.as])+'</td><td class="r num">'+o.calls+'</td></tr>').join('')+'</table><p>Completion is completed calls divided by calls that reached a person or system. Voicemail and no answer are left out. A segment is flagged only when both periods have at least 25 reached calls, the drop is 10 points or more, and it is statistically clear.</p></div>';
-}
-async function loadCfg(){
-  try{const r=await fetch(API+'/api/agent');if(!r.ok)throw 0;agentCfg=await r.json();if(typeof agentCfg.enabled!=='boolean')throw 0}catch(e){agentCfg={enabled:false,needsCode:false,static:true}}
-  $('livebox').style.display=agentCfg.feed?'flex':'none';if(R)agentUI();
-}
-$('live').onclick=async()=>{const b=$('live');b.disabled=true;$('livenote').textContent='Loading';try{const r=await fetch(API+'/api/feed',{headers:{'x-access-code':$('lcode').value}});const j=await r.json();if(!r.ok){$('livenote').textContent='';showErr(j.error||'Could not load live data.');return}$('livenote').textContent='';run(j.csv)}catch(e){$('livenote').textContent='';showErr('Could not reach the server.')}finally{b.disabled=false}};
-function connect(){const v=($('apiurl').value||'').trim().replace(/\/$/,'');if(!/^https?:\/\//.test(v)){$('amode').textContent='Enter the full address, starting with https://';return}try{localStorage.setItem('apiBase',v)}catch(e){}API=v;$('amode').textContent='Connecting';loadCfg()}
-function agentUI(){
-  $('code').style.display=agentCfg.needsCode?'block':'none';
-  const cx=$('connect');if(cx)cx.style.display=agentCfg.static?'flex':'none';
-  $('amode').textContent=agentCfg.static?'Not connected to an agent. The checks above run in your browser; the AI agent needs your own backend. Paste its address below, or deploy one (see the README).':agentCfg.enabled?'AI agent on ('+(agentCfg.provider||'model')+(agentCfg.model?', '+agentCfg.model:'')+'). It checks the export with tools before it answers.':'No model is set up on the server, so you get the rule-based plan.';
-  renderPlan(PLAN,[]);
-}
-function renderPlan(p,trace){
-  $('steps').innerHTML=trace.map(t=>'<li>'+esc(t.note)+'</li>').join('');
-  let h='<div class="plan"><p class="head">'+esc(p.headline)+'</p>';
-  if(p.answer)h+='<div class="ans">'+esc(p.answer)+'</div>';
-  if(p.note)h+='<p class="k">'+esc(p.note)+'</p>';
-  p.actions.forEach(a=>{h+='<div class="act"><div class="t">'+a.priority+'. '+esc(a.title)+'</div><div class="w">'+esc(a.why)+'</div><div class="o">Owner: '+esc(a.owner)+(a.callsLost?' · about '+a.callsLost+' extra calls lost':'')+'</div></div>'});
-  if(!p.actions.length)h+='<p class="k">Nothing to act on this week.</p>';
-  $('planout').innerHTML=h+'</div>';
-}
-$('go').onclick=async()=>{
-  const b=$('go');b.disabled=true;b.textContent='Reviewing';$('steps').innerHTML='<li>Starting</li>';
-  try{
-    let out;
-    if(!agentCfg.static){const r=await fetch(API+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({csv:TEXT,question:$('q').value.trim(),code:$('code').value})});out=await r.json();if(!r.ok&&!out.plan){$('steps').innerHTML='';$('planout').innerHTML='<div class="err" style="display:block">'+esc(out.error||'The agent could not run.')+'</div>';return}if(out.error)out.plan.note=out.error}
-    else out={plan:AgentKit.basePlan(R),trace:[]};
-    PLAN=out.plan;$('headline').textContent=PLAN.headline;renderPlan(PLAN,out.trace||[]);drawOuts();
-  }catch(e){$('steps').innerHTML='';$('planout').innerHTML='<div class="err" style="display:block">The agent could not be reached. Check the connection and try again.</div>'}
-  finally{b.disabled=false;b.textContent='Review this week'}
-};
-$('dl').onclick=()=>{
-  let m='# Deployment health, week ending '+R.asOf+'\n\n'+PLAN.headline+'\n\n';
-  PLAN.actions.forEach(a=>{m+=a.priority+'. '+a.title+'\n   '+a.why+'\n   Owner: '+a.owner+'\n\n'});
-  if(PLAN.improved&&PLAN.improved.length){m+='## Improved\n'+PLAN.improved.map(x=>'- '+x).join('\n')+'\n\n'}
-  m+='## Tickets\n\n'+PLAN.tickets.map(t=>'### '+t.title+'\n\n'+t.body+'\n\nSuggested owner: '+t.owner).join('\n\n')+'\n\n## Customer notes\n\n'+PLAN.notes.map(n=>'### '+n.customer+'\n\n'+n.body).join('\n\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'text/markdown'}));a.download='deployment-health-'+R.asOf+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-};
-$('conbtn').onclick=connect;demoTape();loadCfg();
-</script>
-</body>
-</html>
+const D=DOMAIN,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=x=>(Math.round(x*1000)/10).toFixed(1)+'%';
+let calls,A,payer,sel=null,picks={},rec=.5,api='',agentRes=null;
+function load(cs){calls=cs;A=D.analyze(calls);payer=A.payers[0].name;sel=null;agentRes=null;picks={};A.worst.slice(0,4).forEach(w=>picks[w.payer+'|'+w.key]=1);$('planout').style.display='none';$('steps').innerHTML='';render()}
+function pickList(){return A.worst.filter(w=>picks[w.payer+'|'+w.key]).map(w=>({payer:w.payer,key:w.key}))}
+function render(){const W=D.whatIf(A,pickList(),rec);
+ $('hn').innerHTML='<div><b>'+pct(W.before)+'</b><span>of '+A.total+' calls complete today</span></div><div class="ar">→</div><div><b class="g">'+pct(W.after)+'</b><span>after '+pickList().length+' fixes, '+W.recovered+' more calls</span></div>';
+ $('tabs').innerHTML=A.payers.map(p=>'<button class="tab" role="tab" data-p="'+esc(p.name)+'" aria-selected="'+(p.name===payer)+'">'+esc(p.name)+'<small>'+pct(p.completion)+'</small></button>').join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{payer=b.dataset.p;sel=null;render()});
+ flow();detail();queue();$('recv').textContent=Math.round(rec*100)+'%'}
+function layout(p){const nodes=p.nodes,by={};nodes.forEach(n=>{(by[n.parent||'']=by[n.parent||'']||[]).push(n)});Object.values(by).forEach(a=>a.sort((x,y)=>y.reached-x.reached));
+ const order=[];(function walk(k){(by[k]||[]).forEach(n=>{order.push(n);walk(n.key)})})('');
+ const maxD=Math.max(...nodes.map(n=>n.depth)),W=1000,H=420,colW=(W-150)/maxD,NW=14,gap=8,cols={};order.forEach(n=>{(cols[n.depth]=cols[n.depth]||[]).push(n)});
+ const per=Math.max(...Object.values(cols).map(c=>c.length)),scale=(H-gap*(per-1))/p.calls;
+ Object.keys(cols).forEach(d=>{let y=0;cols[d].forEach(n=>{n.h=Math.max(n.reached*scale,4);n.x=30+d*colW;n.y=y;y+=n.h+gap})});
+ const off={};nodes.forEach(n=>off[n.key]=0);const links=[];order.forEach(n=>{if(n.parent){const par=nodes.find(x=>x.key===n.parent);links.push({a:par,b:n,y0:par.y+off[par.key],h:n.h});off[par.key]+=n.reached*scale}});
+ return{order,links,W,H:Math.max(...order.map(n=>n.y+n.h))+10,NW,maxD}}
+function flow(){const p=A.payers.find(x=>x.name===payer),L=layout(p);
+ let o='<svg viewBox="0 0 '+L.W+' '+L.H+'" role="img" aria-label="Call flow for '+esc(p.name)+'">';
+ L.links.forEach(l=>{const x0=l.a.x+L.NW,x1=l.b.x,xm=(x0+x1)/2,y0=l.y0,y1=l.b.y,h=Math.max(l.b.reached*(l.h/Math.max(l.b.reached,1)),3);o+='<path d="M'+x0+' '+y0+' C'+xm+' '+y0+' '+xm+' '+y1+' '+x1+' '+y1+' L'+x1+' '+(y1+h)+' C'+xm+' '+(y1+h)+' '+xm+' '+(y0+h)+' '+x0+' '+(y0+h)+'Z" fill="#C9CEEC" opacity=".75"/>'});
+ L.order.forEach(n=>{const dh=n.dropped?Math.max(n.h*n.dropRate,3):0,flag=p.worst.includes(n),isSel=sel===n.key;
+  o+='<g class="nd'+(isSel?' sel':'')+'" data-k="'+esc(n.key)+'" tabindex="0" role="button" aria-label="'+esc(n.name+', '+n.reached+' calls reached, '+n.dropped+' stopped')+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+L.NW+'" height="'+n.h+'" fill="#4C55A6" rx="2"/>'+(dh?'<rect x="'+n.x+'" y="'+(n.y+n.h-dh)+'" width="'+L.NW+'" height="'+dh+'" fill="#F0614B" rx="2"/>':'')+
+  '<text x="'+(n.x+L.NW+6)+'" y="'+(n.y+Math.min(n.h/2,14)+4)+'">'+esc(n.name)+'</text>'+(flag?'<text class="pc" x="'+(n.x+L.NW+6)+'" y="'+(n.y+Math.min(n.h/2,14)+19)+'">'+Math.round(n.dropRate*100)+'% stopped</text>':'')+'<rect x="'+n.x+'" y="'+n.y+'" width="'+(L.NW+110)+'" height="'+Math.max(n.h,30)+'" fill="transparent"/></g>'});
+ $('flow').innerHTML=o+'</svg>';
+ document.querySelectorAll('.nd').forEach(g=>{const f=()=>{sel=g.dataset.k;flow();detail()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
+function detail(){const p=A.payers.find(x=>x.name===payer),n=p.nodes.find(x=>x.key===sel)||p.worst[0]||null,el=$('det');
+ if(!n){el.innerHTML='<h2>No problem steps</h2><p class="empty">No menu step loses a large share of calls for this payer.</p>';return}
+ const f=D.fixFor(n),rs=Object.keys(n.reasons).sort((a,b)=>n.reasons[b]-n.reasons[a]);
+ el.innerHTML='<h2>'+esc(n.name)+'</h2><div class="path">'+esc(n.key)+'</div><p class="st"><b>'+n.reached+'</b> calls reached this step, <b>'+n.dropped+'</b> stopped ('+Math.round(n.dropRate*100)+'%).</p>'+
+ (rs.length?'<div class="reas">'+rs.map(r=>'<div><span>'+esc(D.REASONS[r].label)+'</span><span class="b"><i style="width:'+Math.round(n.reasons[r]/n.dropped*100)+'%"></i></span><span class="n">'+n.reasons[r]+'</span></div>').join('')+'</div>':'<p class="empty">No calls stopped at this step.</p>')+
+ (f&&n.dropped>=3?'<div class="fix"><b>'+esc(f.fix)+'</b><p>Suggested prompt change for this step:</p><div class="pr" id="pr">'+esc(f.prompt)+'</div><div class="row" style="margin-top:8px"><button class="btn" id="cp">Copy prompt change</button></div></div>':'');
+ if($('cp'))$('cp').onclick=()=>{try{navigator.clipboard.writeText(f.prompt)}catch(e){};$('cp').textContent='Copied'}}
+function queue(){$('queue').innerHTML=A.worst.length?A.worst.slice(0,8).map(w=>{const id=w.payer+'|'+w.key,fx=D.fixFor(w);return'<li><input type="checkbox" data-id="'+esc(id)+'" aria-label="Fix '+esc(w.name)+'"'+(picks[id]?' checked':'')+'><div><button class="lk" data-p="'+esc(w.payer)+'" data-k="'+esc(w.key)+'">'+esc(w.name)+'</button> <small>'+esc(w.payer)+' · '+(fx?esc(fx.fix):'')+'</small></div><span class="n">−'+w.dropped+' calls</span></li>'}).join(''):'<li class="empty">No step loses a large share of calls.</li>';
+ document.querySelectorAll('#queue input').forEach(c=>c.onchange=()=>{if(c.checked)picks[c.dataset.id]=1;else delete picks[c.dataset.id];render()});
+ document.querySelectorAll('#queue .lk').forEach(b=>b.onclick=()=>{payer=b.dataset.p;sel=b.dataset.k;render();$('det').scrollIntoView({block:'nearest'})})}
+$('rec').oninput=e=>{rec=e.target.value/100;render()};
+async function setApi(u){api=(u||'').replace(/\/+$/,'');$('apiurl').value=api;const a=$('amode');if(!api){a.textContent='Rule-based in your browser. Connect a backend and an AI agent picks the first fixes.';$('code').style.display='none';return}
+ try{const j=await(await fetch(api+'/api/agent')).json();$('code').style.display=j.needsCode?'':'none';a.textContent=j.enabled?'AI agent on ('+j.provider+', '+j.model+'). It reads call paths and simulates fixes.':'Backend connected, but no model key is set there. You get the rule-based plan.'}catch(e){a.textContent='Could not reach that backend. Check the address.'}}
+$('conbtn').onclick=()=>{const u=$('apiurl').value.trim();try{localStorage.setItem('pm_api',u)}catch(e){}setApi(u)};
+function rows(){return calls.map(c=>[c.id,c.payer,c.path,c.outcome,c.reason])}
+function planPaint(P){const el=$('planout');let h='';if(P.answer)h+='<div><b>Answer:</b> '+esc(P.answer)+'</div>';if(P.summary)h+='<div style="margin-top:6px">'+esc(P.summary)+'</div>';
+ h+='<ol>'+P.fixes.map(f=>'<li><b>'+esc(f.name)+'</b> ('+esc(f.payer)+'): '+f.stopped+' of '+f.reached+' calls stopped. '+esc(f.fix)+'. About '+f.recover+' calls back.</li>').join('')+'</ol><div>'+pct(P.before)+' → <b>'+pct(P.after)+'</b> completion, if '+Math.round(P.recoverShare*100)+'% of those stopped calls complete.</div><div class="row" style="margin-top:10px"><button class="btn pri" id="apply">Select these fixes</button></div>';
+ el.innerHTML=h;el.style.display='block';$('apply').onclick=()=>{picks={};P.fixes.forEach(f=>picks[f.payer+'|'+f.key]=1);render()}}
+$('plan').onclick=async()=>{const msg=$('amsg');msg.style.display='none';$('steps').innerHTML='';$('planout').style.display='none';
+ if(!api){planPaint(AGENT.basePlan({calls,recover:rec,rules:A}));msg.textContent='This is the rule-based plan. Connect an agent backend to have an AI agent check it.';msg.style.display='block';return}
+ $('plan').disabled=true;$('plan').textContent='Reading calls…';
+ try{const r=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({calls:rows(),recover:rec,question:$('q').value,code:$('code').value})}),j=await r.json();
+  if(!r.ok){msg.textContent=r.status===401?'Wrong or missing access code.':(j.error||'The backend refused the request.');msg.style.display='block'}
+  else{$('steps').innerHTML=(j.trace||[]).map(s=>'<li>'+esc(s.note)+'</li>').join('');planPaint(j.plan);if(j.error){msg.textContent=j.error+' Showing the rule-based plan.';msg.style.display='block'}}
+ }catch(e){msg.textContent='Could not reach the backend.';msg.style.display='block'}
+ $('plan').disabled=false;$('plan').textContent='Pick the first fixes'};
+$('load').onclick=()=>{const u=D.parseCalls($('csv').value);if(u.error){$('upmsg').textContent=u.error;return}load(u.calls);$('upmsg').textContent='Loaded '+u.calls.length+' calls'+(u.skipped?', skipped '+u.skipped:'')+(u.unknown?'. '+u.unknown+' stopped calls had no recognised reason.':'.')};
+$('reset').onclick=()=>{load(D.makeSample());$('upmsg').textContent=''};
+(function init(){let u=(window.APP_CONFIG&&window.APP_CONFIG.apiBase)||'';try{const q=new URLSearchParams(location.search).get('api');if(q){u=q;localStorage.setItem('pm_api',q)}else if(!u)u=localStorage.getItem('pm_api')||''}catch(e){}setApi(u);load(D.makeSample())})();
+</script></body></html>

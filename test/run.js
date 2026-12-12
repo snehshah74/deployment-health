@@ -1,49 +1,16 @@
 'use strict';
-const fs = require('fs'), assert = require('assert');
-const C = require('../lib/calls');
-const CSV = fs.readFileSync(__dirname + '/../samples/sample-calls.csv', 'utf8');
-let n = 0; const t = (name, f) => { f(); n++; console.log('ok  ' + name); };
-const R = C.analyze(CSV);
-// small seeded generator for stable and hand-made exports
-let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-function make(rows, head) { return (head || 'date,customer,workflow,payer,outcome,reason') + '\n' + rows.join('\n'); }
-function stable(days, perDay, p) { const out = []; for (let d = 0; d < days; d++) { const day = new Date(Date.UTC(2026, 10, 10 + d)).toISOString().slice(0, 10); for (let i = 0; i < perDay; i++) out.push([day, 'A', 'Claim status', i % 2 ? 'P1' : 'P2', rnd() < p ? 'Completed' : 'Failed', 'Call dropped'].join(',')); } return out; }
-
-t('reads the sample: 3,741 calls, as-of Dec 8, two untidy rows skipped', () => { assert.equal(R.rows, 3741); assert.equal(R.skipped, 2); assert.equal(R.asOf, '2026-12-08'); assert.equal(R.recentFrom, '2026-12-02'); });
-t('finds both planted drops, biggest first, and names the reason that grew', () => {
-  assert.equal(R.issues.length, 2); const [a, b] = R.issues;
-  assert.equal(a.customer, 'Marlow Health'); assert.equal(a.workflow, 'Claim status'); assert.equal(a.payer, 'Northern Mutual'); assert.match(a.reason.reason, /IVR menu changed/); assert(a.rateBase > 0.75 && a.rateRecent < 0.65);
-  assert.equal(b.customer, 'Cedar Ridge Clinics'); assert.equal(b.payer, 'Summit Health Plan'); assert.match(b.reason.reason, /Member ID not found/); assert(a.callsLost >= b.callsLost);
-  assert.match(a.suggestion, /phone menu/i); assert.match(b.suggestion, /identifiers/i);
-});
-t('finds the improvement and ignores the tiny segment that looks bad', () => {
-  assert.equal(R.wins.length, 1); assert.equal(R.wins[0].payer, 'Pacific Shield'); assert.equal(R.wins[0].customer, 'Tern Bay Medical Group');
-  assert(!R.issues.concat(R.wins).some(i => i.payer === 'Cobalt Care'));
-});
-t('a payer problem is not listed twice as a workflow problem', () => assert(!R.issues.some(i => i.level === 'workflow' && i.customer === 'Marlow Health' && i.workflow === 'Claim status')));
-t('outcome words: abandoned is failed (not completed), handed off is a handoff, unknown is other', () => {
-  const x = C.analyze(make(['2026-12-01,A,W,P,Abandoned,', '2026-12-01,A,W,P,Handed off,', '2026-12-01,A,W,P,Call completed,', '2026-12-01,A,W,P,Unsuccessful,', '2026-12-01,A,W,P,Voicemail,', '2026-12-01,A,W,P,Banana,']));
-  const m = {}; x.outcomeLabels.forEach(o => (m[o.raw] = o.as)); assert.deepEqual(m, { Abandoned: 'failed', 'Handed off': 'handoff', 'Call completed': 'completed', Unsuccessful: 'failed', Voicemail: 'noanswer', Banana: 'other' });
-});
-t('completion rate leaves voicemail out of the denominator', () => { const x = C.analyze(make(['2026-12-01,A,W,P,Completed,', '2026-12-01,A,W,P,Failed,', '2026-12-01,A,W,P,Voicemail,', '2026-12-01,A,W,P,Voicemail,'])); assert.equal(x.rate, 0.5); assert.equal(x.totals.all.calls, 4); });
-t('date formats: ISO, ISO with time, US with time', () => { const x = C.analyze(make(['2026-12-01,A,W,P,Completed,', '2026-12-02 14:30,A,W,P,Completed,', '12/03/2026 9:05,A,W,P,Completed,'])); assert.equal(x.rows, 3); assert.equal(x.asOf, '2026-12-03'); });
-t('plain errors for empty, Excel, PDF, binary, missing columns, no dates', () => {
-  assert.match(C.analyze('').error, /empty/); assert.match(C.analyze('PK\u0003\u0004abc').error, /Excel/); assert.match(C.analyze('%PDF-1.4 x').error, /PDF/); assert.match(C.analyze('a\u0000b\nc').error, /binary/);
-  const m = C.analyze('call,color\n1,red'); assert.match(m.error, /date or timestamp column and an outcome column/); assert.match(m.error, /call, color/);
-  assert.match(C.analyze('date,outcome\nnope,Completed').error, /readable date/);
-});
-t('other delimiters and quoted fields (commas and line breaks inside quotes)', () => {
-  const pipe = C.analyze('date|customer|outcome\n2026-12-01|A|Completed\n2026-12-01|A|Failed'); assert.equal(pipe.delim, '|'); assert.equal(pipe.rows, 2);
-  const tab = C.analyze('date\tcustomer\toutcome\n2026-12-01\tA\tCompleted'); assert.equal(tab.delim, '\t');
-  const semi = C.analyze('date;customer;outcome\n2026-12-01;A;Completed'); assert.equal(semi.delim, ';');
-  const q = C.analyze('date,customer,outcome,reason\n2026-12-01,"Smith, Jones & Co",Failed,"line one\nline two"\n2026-12-01,B,Completed,'); assert.equal(q.rows, 2); assert.equal(q.customers.includes('Smith, Jones & Co'), true);
-});
-t('loose column names are matched', () => { const x = C.analyze(make(['12/01/2026,Acme,Claims,Insurer1,Resolved,'], 'Call Date,Health System,Call Type,Insurance,Result,Handoff Reason')); assert.equal(x.customers[0], 'Acme'); assert.equal(x.workflows[0], 'Claims'); assert.equal(x.calls[0].payer, 'Insurer1'); assert.equal(x.calls[0].outcome, 'completed'); });
-t('a short export has no baseline, so nothing is flagged', () => { const x = C.analyze(make(stable(5, 30, 0.8))); assert.equal(x.hasBaseline, false); assert.equal(x.issues.length, 0); });
-t('stable data does not raise false alarms (30 seeded runs)', () => { let alarms = 0; for (let k = 0; k < 30; k++) { seed = 100 + k; const x = C.analyze(make(stable(28, 40, 0.8))); alarms += x.issues.length + x.wins.length; } assert(alarms <= 1, 'alarms: ' + alarms); });
-t('a real drop in otherwise steady data is caught', () => { seed = 3; const rows = stable(21, 40, 0.85).concat(stable(28, 40, 0.5).slice(21 * 40)); const x = C.analyze(make(rows)); assert(x.issues.length >= 1); assert(x.issues[0].rateBase - x.issues[0].rateRecent > 0.25); });
-t('a segment with too few calls is never flagged', () => { const rows = []; for (let d = 0; d < 28; d++) { const day = new Date(Date.UTC(2026, 10, 10 + d)).toISOString().slice(0, 10); rows.push([day, 'A', 'W', 'P', d < 21 ? 'Completed' : 'Failed', 'x'].join(',')); } const x = C.analyze(make(rows)); assert.equal(x.issues.length, 0); });
-t('drill: weekly trend, reasons and payers for one segment', () => { const d = C.drill(R, { customer: 'Marlow Health', workflow: 'Claim status' }); assert.equal(d.trend.length, 4); assert(d.trend[3].rate < d.trend[0].rate); assert(d.reasons.some(r => /IVR menu changed/.test(r.reason))); assert.equal(d.payers[0].payer, 'Northern Mutual'); assert.equal(C.drill(R, { customer: 'Nobody', workflow: 'x' }), null); });
-t('customer note: real numbers, the right customer only, no other customer named', () => { const note = C.customerNote(R, 'Cedar Ridge Clinics'); assert.match(note, /Summit Health Plan/); assert.match(note, /Member ID not found/); assert(!/Marlow|Northern Mutual|Tern Bay/.test(note)); const calm = C.customerNote(R, 'Tern Bay Medical Group'); assert.match(calm, /Improved/); });
-t('the playbook falls back to a plain, honest step when the reason is unknown', () => assert.match(C.playbook('something odd'), /transcripts/));
-console.log(n + ' engine tests passed');
+const assert = require('assert'); const D = require('../lib/domain'); let n = 0; const t = (name, f) => { f(); n++; console.log('ok  ' + name); };
+const C = D.makeSample(), A = D.analyze(C);
+t('sample is deterministic with 960 calls over four payers', () => { assert.deepEqual(C.slice(0, 3), D.makeSample().slice(0, 3)); assert.equal(C.length, 960); assert.equal(A.payers.length, 4); });
+t('every call is counted once at its first step and the totals add up', () => { A.payers.forEach(p => { const root = p.nodes.filter(x => x.depth === 0); assert.equal(root.reduce((s, x) => s + x.reached, 0), p.calls); assert.equal(p.nodes.reduce((s, x) => s + x.dropped, 0), p.calls - p.done); }); assert.equal(A.done, C.filter(c => c.outcome === 'done').length); });
+t('a node reached equals calls stopped there plus calls that moved to its children', () => A.payers.forEach(p => p.nodes.forEach(nd => { const kids = p.nodes.filter(x => x.parent === nd.key).reduce((s, x) => s + x.reached, 0), fin = C.filter(c => c.payer === p.name && c.path.join(' > ') === nd.key && c.outcome === 'done').length; assert.equal(nd.reached, nd.dropped + kids + fin, nd.key); })));
+t('the planted problems are found and ranked by calls lost', () => { const w = A.worst; assert.equal(w[0].payer, 'Summit Care'); assert.equal(w[0].name, 'Enter NPI'); assert.equal(w[0].topReason, 'speech'); assert(w.some(x => x.payer === 'Cedar Mutual' && x.topReason === 'hold')); assert(w.some(x => x.payer === 'Northwind Health' && x.topReason === 'missing')); for (let i = 1; i < w.length; i++) assert(w[i].dropped <= w[i - 1].dropped); });
+t('flagged steps need enough calls, drops and a rate', () => A.worst.forEach(x => { assert(x.reached >= D.MIN_REACHED && x.dropped >= 5 && x.dropRate >= 0.12); }));
+t('whatIf recovers the chosen share of stopped calls only at chosen steps', () => { const w = A.worst[0], r = D.whatIf(A, [{ payer: w.payer, key: w.key }], 0.5); assert.equal(r.recovered, Math.round(w.dropped * 0.5)); assert(Math.abs(r.after - (A.done + w.dropped * 0.5) / A.total) < 1e-9); assert.equal(D.whatIf(A, [], 0.5).after, A.completion); assert.equal(D.whatIf(A, [{ payer: 'x', key: 'y' }], 0.5).after, A.completion); assert(D.whatIf(A, A.worst.map(x => ({ payer: x.payer, key: x.key })), 5).after <= 1); });
+t('every reason has a fix and a prompt', () => D.RIDS.forEach(r => { assert(D.REASONS[r].fix); assert(D.REASONS[r].prompt.length > 30); }));
+t('fixFor uses the top reason', () => assert.equal(D.fixFor(A.worst[0]).reason, 'speech'));
+t('parseCalls reads a CSV, maps free-text reasons and counts unknowns', () => { const u = D.parseCalls('call_id,payer,path,outcome,reason\n1,X,Main > Claims > NPI,dropped,voice not understood\n2,X,Main > Claims,completed,\n3,X,Main,failed,\n4,,,done,'); assert.equal(u.calls.length, 3); assert.equal(u.calls[0].reason, 'speech'); assert.equal(u.calls[1].outcome, 'done'); assert.equal(u.unknown, 1); assert.equal(u.skipped, 1); });
+t('parseCalls explains missing columns and empty files', () => { assert.match(D.parseCalls('a,b\n1,2').error, /Missing/); assert(D.parseCalls('').error); });
+t('uploaded calls analyze', () => { const rows = ['call_id,payer,path,outcome,reason']; for (let i = 0; i < 40; i++) rows.push(i + ',P1,Main > Menu > NPI,' + (i % 2 ? 'dropped' : 'done') + ',hold'); const u = D.parseCalls(rows.join('\n')), a = D.analyze(u.calls); assert.equal(a.payers[0].worst[0].name, 'NPI'); });
+t('prepare validates and clamps input', () => { assert(D.prepare({}).error); assert(D.prepare({ calls: [[1, 'P']] }).error); assert(D.prepare({ calls: [[1, 'P', 'notalist', 'done']] }).error); assert(D.prepare({ calls: Array.from({ length: 6001 }, (_, i) => [i, 'P', ['a'], 'done']) }).error); const ok = D.prepare({ calls: C.map(c => [c.id, c.payer, c.path, c.outcome, c.reason]), recover: 7 }); assert.equal(ok.ctx.recover, 1); assert.equal(ok.ctx.rules.total, 960); });
+console.log(n + ' domain tests passed');

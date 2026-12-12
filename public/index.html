@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone tree map</title>
+<style>
+@font-face{font-family:ISerif;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:ISans;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:ISans;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:ISans;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:JBM;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#ECEEF5;--card:#F8F9FC;--ink:#171B3B;--ink2:#4B5273;--ink3:#7C84A3;--line:#D5D9E8;--flow:#8E97D6;--flow2:#C9CEEC;--drop:#F0614B;--ok:#2E7D5B;--ui:ISans,system-ui,sans-serif;--serif:ISerif,Georgia,serif;--mono:JBM,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+header{max-width:1280px;margin:0 auto;padding:28px 28px 8px;display:flex;gap:32px;align-items:flex-end;flex-wrap:wrap}
+h1{font:400 clamp(30px,4.4vw,50px)/1.05 var(--serif);margin:0;letter-spacing:-.01em;max-width:620px}
+.hn{display:flex;gap:28px;align-items:flex-end;margin-left:auto}.hn div{min-width:90px}.hn b{display:block;font:400 44px/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:tabular-nums}.hn b.g{color:var(--ok)}.hn span{font-size:13.5px;color:var(--ink2)}.hn .ar{font:400 30px var(--serif);color:var(--ink3);min-width:0;padding-bottom:6px}
+main>section{min-width:0}
+main{max-width:1280px;margin:0 auto;padding:12px 28px 56px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px}
+@media(max-width:1000px){main{grid-template-columns:1fr;padding:12px 16px 40px}header{padding:20px 16px 4px}.hn{margin-left:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}.card h2{font:400 24px/1.2 var(--serif);margin:0 0 2px}.st{margin:0 0 12px;color:var(--ink2);font-size:14.5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tab{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:14px}.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.tab small{font:400 11px var(--mono);margin-left:6px;opacity:.8}
+.flow{overflow-x:auto}.flow svg{display:block;min-width:760px;width:100%;height:auto}.flow text{font:500 12.5px var(--ui);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}.flow .pc{font:600 12px var(--mono);fill:#B8321F}
+.flow .nd{cursor:pointer}.flow .nd:hover rect:first-of-type,.flow .nd.sel rect:first-of-type{stroke:var(--ink);stroke-width:2}.legend{font-size:13px;color:var(--ink2);display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.det h3{font:400 22px var(--serif);margin:0}.det .path{font:400 12.5px var(--mono);color:var(--ink2);margin:2px 0 10px;word-break:break-word}
+.reas{margin:8px 0}.reas div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:3px 0}.reas .b{height:6px;background:var(--flow2);border-radius:3px;overflow:hidden}.reas .b i{display:block;height:100%;background:var(--drop)}.reas .n{font:400 12px var(--mono);color:var(--ink2)}
+.fix{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}.fix b{display:block}.fix p{margin:4px 0;font-size:14.5px;color:var(--ink2)}.fix .pr{font-family:var(--mono);font-size:12.5px;background:var(--bg);padding:8px;border-radius:6px;color:var(--ink);white-space:pre-wrap}
+.q{list-style:none;margin:0;padding:0}.q li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}.q li:first-child{border-top:0}.q input{width:18px;height:18px;accent-color:var(--ink)}.q small{display:block;color:var(--ink3);font-size:12.5px}.q .n{font:400 12px var(--mono);color:var(--drop)}.q button.lk{all:unset;cursor:pointer;font-weight:500}.q button.lk:hover{text-decoration:underline}
+.sl{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px}.sl input{flex:1;accent-color:var(--ink)}
+.btn{height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--ink);background:transparent}.btn.pri{background:var(--ink);color:#fff}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input[type=text],input[type=password]{height:38px;border:1px solid var(--line);background:#fff;border-radius:19px;padding:0 14px;min-width:0;flex:1 1 160px}
+.agentmsg{display:none;margin-top:8px;background:#FBE3DE;color:#8C2616;padding:8px 12px;border-radius:8px;font-size:14.5px}
+#steps{list-style:none;margin:10px 0 0;padding:0;color:var(--ink2);font-size:14px}#steps li{padding:2px 0 2px 16px;position:relative}#steps li:before{content:"";position:absolute;left:2px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--flow)}
+.planout{display:none;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}.planout ol{margin:6px 0;padding-left:20px}
+details.conn{margin-top:10px;color:var(--ink2);font-size:14px}details.conn summary{cursor:pointer}details .row{margin-top:8px}.small{font-size:13px;color:var(--ink3)}
+textarea{width:100%;height:80px;background:#fff;border:1px solid var(--line);border-radius:10px;font:12px var(--mono);padding:8px}.empty{color:var(--ink2);font-size:15px;padding:8px 0}
+</style></head><body>
+<header><h1>Where your phone agent loses calls to payer menus</h1><div class="hn" id="hn"></div></header>
+<main>
+ <section>
+  <div class="card"><h2>Call flow</h2><p class="st">Each band is the calls that reached a menu step. The red part is where calls stopped. Select a step.</p><div class="tabs" id="tabs" role="tablist"></div><div class="flow" id="flow"></div><div class="legend"><span><i style="background:var(--flow)"></i>calls that moved on</span><span><i style="background:var(--drop)"></i>calls that stopped here</span></div></div>
+  <div class="card det" id="det"></div>
+ </section>
+ <section>
+  <div class="card"><h2>Fix queue</h2><p class="st">Steps losing the most calls. Tick the fixes you will make.</p><ul class="q" id="queue"></ul><div class="sl"><label for="rec">Calls recovered by a fix</label><input id="rec" type="range" min="10" max="90" step="5" value="50"><span id="recv" class="small"></span></div><p class="small">The recovery share is your assumption. It is not measured.</p></div>
+  <div class="card"><h2>Ask the agent</h2><p class="st" id="amode"></p>
+   <div class="row"><input type="text" id="q" placeholder="Ask about these calls" aria-label="Question for the agent"></div>
+   <div class="row" style="margin-top:8px"><input type="password" id="code" placeholder="Access code" aria-label="Access code" autocomplete="off" style="display:none"><button class="btn pri" id="plan">Pick the first fixes</button></div>
+   <div class="agentmsg" id="amsg"></div><ul id="steps"></ul><div class="planout" id="planout"></div>
+   <details class="conn"><summary>Connect an agent backend</summary><div class="row"><input type="text" id="apiurl" placeholder="https://your-backend.example" aria-label="Backend address"><button class="btn" id="conbtn">Connect</button></div></details>
+   <p class="small" style="margin-top:10px">The agent reads the call paths with tools and simulates before it chooses. It can only pick steps the rules flagged and a reason actually seen at that step. Fix wording comes from a fixed list and every number is calculated by the server.</p></div>
+  <div class="card"><h2>Use your own calls</h2><p class="st">Paste a call export with payer, menu path (steps separated by &gt;), outcome and, for stopped calls, a reason.</p><textarea id="csv" placeholder="call_id,payer,path,outcome,reason" aria-label="Call export"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="load">Load calls</button><button class="btn" id="reset">Back to sample</button><span class="small" id="upmsg"></span></div></div>
+ </section>
+</main>
+<script src="config.js"></script>
+<script>
+/*BUNDLE*/
+const D=DOMAIN,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=x=>(Math.round(x*1000)/10).toFixed(1)+'%';
+let calls,A,payer,sel=null,picks={},rec=.5,api='',agentRes=null;
+function load(cs){calls=cs;A=D.analyze(calls);payer=A.payers[0].name;sel=null;agentRes=null;picks={};A.worst.slice(0,4).forEach(w=>picks[w.payer+'|'+w.key]=1);$('planout').style.display='none';$('steps').innerHTML='';render()}
+function pickList(){return A.worst.filter(w=>picks[w.payer+'|'+w.key]).map(w=>({payer:w.payer,key:w.key}))}
+function render(){const W=D.whatIf(A,pickList(),rec);
+ $('hn').innerHTML='<div><b>'+pct(W.before)+'</b><span>of '+A.total+' calls complete today</span></div><div class="ar">→</div><div><b class="g">'+pct(W.after)+'</b><span>after '+pickList().length+' fixes, '+W.recovered+' more calls</span></div>';
+ $('tabs').innerHTML=A.payers.map(p=>'<button class="tab" role="tab" data-p="'+esc(p.name)+'" aria-selected="'+(p.name===payer)+'">'+esc(p.name)+'<small>'+pct(p.completion)+'</small></button>').join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{payer=b.dataset.p;sel=null;render()});
+ flow();detail();queue();$('recv').textContent=Math.round(rec*100)+'%'}
+function layout(p){const nodes=p.nodes,by={};nodes.forEach(n=>{(by[n.parent||'']=by[n.parent||'']||[]).push(n)});Object.values(by).forEach(a=>a.sort((x,y)=>y.reached-x.reached));
+ const order=[];(function walk(k){(by[k]||[]).forEach(n=>{order.push(n);walk(n.key)})})('');
+ const maxD=Math.max(...nodes.map(n=>n.depth)),W=1000,H=420,colW=(W-150)/maxD,NW=14,gap=8,cols={};order.forEach(n=>{(cols[n.depth]=cols[n.depth]||[]).push(n)});
+ const per=Math.max(...Object.values(cols).map(c=>c.length)),scale=(H-gap*(per-1))/p.calls;
+ Object.keys(cols).forEach(d=>{let y=0;cols[d].forEach(n=>{n.h=Math.max(n.reached*scale,4);n.x=30+d*colW;n.y=y;y+=n.h+gap})});
+ const off={};nodes.forEach(n=>off[n.key]=0);const links=[];order.forEach(n=>{if(n.parent){const par=nodes.find(x=>x.key===n.parent);links.push({a:par,b:n,y0:par.y+off[par.key],h:n.h});off[par.key]+=n.reached*scale}});
+ return{order,links,W,H:Math.max(...order.map(n=>n.y+n.h))+10,NW,maxD}}
+function flow(){const p=A.payers.find(x=>x.name===payer),L=layout(p);
+ let o='<svg viewBox="0 0 '+L.W+' '+L.H+'" role="img" aria-label="Call flow for '+esc(p.name)+'">';
+ L.links.forEach(l=>{const x0=l.a.x+L.NW,x1=l.b.x,xm=(x0+x1)/2,y0=l.y0,y1=l.b.y,h=Math.max(l.b.reached*(l.h/Math.max(l.b.reached,1)),3);o+='<path d="M'+x0+' '+y0+' C'+xm+' '+y0+' '+xm+' '+y1+' '+x1+' '+y1+' L'+x1+' '+(y1+h)+' C'+xm+' '+(y1+h)+' '+xm+' '+(y0+h)+' '+x0+' '+(y0+h)+'Z" fill="#C9CEEC" opacity=".75"/>'});
+ L.order.forEach(n=>{const dh=n.dropped?Math.max(n.h*n.dropRate,3):0,flag=p.worst.includes(n),isSel=sel===n.key;
+  o+='<g class="nd'+(isSel?' sel':'')+'" data-k="'+esc(n.key)+'" tabindex="0" role="button" aria-label="'+esc(n.name+', '+n.reached+' calls reached, '+n.dropped+' stopped')+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+L.NW+'" height="'+n.h+'" fill="#4C55A6" rx="2"/>'+(dh?'<rect x="'+n.x+'" y="'+(n.y+n.h-dh)+'" width="'+L.NW+'" height="'+dh+'" fill="#F0614B" rx="2"/>':'')+
+  '<text x="'+(n.x+L.NW+6)+'" y="'+(n.y+Math.min(n.h/2,14)+4)+'">'+esc(n.name)+'</text>'+(flag?'<text class="pc" x="'+(n.x+L.NW+6)+'" y="'+(n.y+Math.min(n.h/2,14)+19)+'">'+Math.round(n.dropRate*100)+'% stopped</text>':'')+'<rect x="'+n.x+'" y="'+n.y+'" width="'+(L.NW+110)+'" height="'+Math.max(n.h,30)+'" fill="transparent"/></g>'});
+ $('flow').innerHTML=o+'</svg>';
+ document.querySelectorAll('.nd').forEach(g=>{const f=()=>{sel=g.dataset.k;flow();detail()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
+function detail(){const p=A.payers.find(x=>x.name===payer),n=p.nodes.find(x=>x.key===sel)||p.worst[0]||null,el=$('det');
+ if(!n){el.innerHTML='<h2>No problem steps</h2><p class="empty">No menu step loses a large share of calls for this payer.</p>';return}
+ const f=D.fixFor(n),rs=Object.keys(n.reasons).sort((a,b)=>n.reasons[b]-n.reasons[a]);
+ el.innerHTML='<h2>'+esc(n.name)+'</h2><div class="path">'+esc(n.key)+'</div><p class="st"><b>'+n.reached+'</b> calls reached this step, <b>'+n.dropped+'</b> stopped ('+Math.round(n.dropRate*100)+'%).</p>'+
+ (rs.length?'<div class="reas">'+rs.map(r=>'<div><span>'+esc(D.REASONS[r].label)+'</span><span class="b"><i style="width:'+Math.round(n.reasons[r]/n.dropped*100)+'%"></i></span><span class="n">'+n.reasons[r]+'</span></div>').join('')+'</div>':'<p class="empty">No calls stopped at this step.</p>')+
+ (f&&n.dropped>=3?'<div class="fix"><b>'+esc(f.fix)+'</b><p>Suggested prompt change for this step:</p><div class="pr" id="pr">'+esc(f.prompt)+'</div><div class="row" style="margin-top:8px"><button class="btn" id="cp">Copy prompt change</button></div></div>':'');
+ if($('cp'))$('cp').onclick=()=>{try{navigator.clipboard.writeText(f.prompt)}catch(e){};$('cp').textContent='Copied'}}
+function queue(){$('queue').innerHTML=A.worst.length?A.worst.slice(0,8).map(w=>{const id=w.payer+'|'+w.key,fx=D.fixFor(w);return'<li><input type="checkbox" data-id="'+esc(id)+'" aria-label="Fix '+esc(w.name)+'"'+(picks[id]?' checked':'')+'><div><button class="lk" data-p="'+esc(w.payer)+'" data-k="'+esc(w.key)+'">'+esc(w.name)+'</button> <small>'+esc(w.payer)+' · '+(fx?esc(fx.fix):'')+'</small></div><span class="n">−'+w.dropped+' calls</span></li>'}).join(''):'<li class="empty">No step loses a large share of calls.</li>';
+ document.querySelectorAll('#queue input').forEach(c=>c.onchange=()=>{if(c.checked)picks[c.dataset.id]=1;else delete picks[c.dataset.id];render()});
+ document.querySelectorAll('#queue .lk').forEach(b=>b.onclick=()=>{payer=b.dataset.p;sel=b.dataset.k;render();$('det').scrollIntoView({block:'nearest'})})}
+$('rec').oninput=e=>{rec=e.target.value/100;render()};
+async function setApi(u){api=(u||'').replace(/\/+$/,'');$('apiurl').value=api;const a=$('amode');if(!api){a.textContent='Rule-based in your browser. Connect a backend and an AI agent picks the first fixes.';$('code').style.display='none';return}
+ try{const j=await(await fetch(api+'/api/agent')).json();$('code').style.display=j.needsCode?'':'none';a.textContent=j.enabled?'AI agent on ('+j.provider+', '+j.model+'). It reads call paths and simulates fixes.':'Backend connected, but no model key is set there. You get the rule-based plan.'}catch(e){a.textContent='Could not reach that backend. Check the address.'}}
+$('conbtn').onclick=()=>{const u=$('apiurl').value.trim();try{localStorage.setItem('pm_api',u)}catch(e){}setApi(u)};
+function rows(){return calls.map(c=>[c.id,c.payer,c.path,c.outcome,c.reason])}
+function planPaint(P){const el=$('planout');let h='';if(P.answer)h+='<div><b>Answer:</b> '+esc(P.answer)+'</div>';if(P.summary)h+='<div style="margin-top:6px">'+esc(P.summary)+'</div>';
+ h+='<ol>'+P.fixes.map(f=>'<li><b>'+esc(f.name)+'</b> ('+esc(f.payer)+'): '+f.stopped+' of '+f.reached+' calls stopped. '+esc(f.fix)+'. About '+f.recover+' calls back.</li>').join('')+'</ol><div>'+pct(P.before)+' → <b>'+pct(P.after)+'</b> completion, if '+Math.round(P.recoverShare*100)+'% of those stopped calls complete.</div><div class="row" style="margin-top:10px"><button class="btn pri" id="apply">Select these fixes</button></div>';
+ el.innerHTML=h;el.style.display='block';$('apply').onclick=()=>{picks={};P.fixes.forEach(f=>picks[f.payer+'|'+f.key]=1);render()}}
+$('plan').onclick=async()=>{const msg=$('amsg');msg.style.display='none';$('steps').innerHTML='';$('planout').style.display='none';
+ if(!api){planPaint(AGENT.basePlan({calls,recover:rec,rules:A}));msg.textContent='This is the rule-based plan. Connect an agent backend to have an AI agent check it.';msg.style.display='block';return}
+ $('plan').disabled=true;$('plan').textContent='Reading calls…';
+ try{const r=await fetch(api+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({calls:rows(),recover:rec,question:$('q').value,code:$('code').value})}),j=await r.json();
+  if(!r.ok){msg.textContent=r.status===401?'Wrong or missing access code.':(j.error||'The backend refused the request.');msg.style.display='block'}
+  else{$('steps').innerHTML=(j.trace||[]).map(s=>'<li>'+esc(s.note)+'</li>').join('');planPaint(j.plan);if(j.error){msg.textContent=j.error+' Showing the rule-based plan.';msg.style.display='block'}}
+ }catch(e){msg.textContent='Could not reach the backend.';msg.style.display='block'}
+ $('plan').disabled=false;$('plan').textContent='Pick the first fixes'};
+$('load').onclick=()=>{const u=D.parseCalls($('csv').value);if(u.error){$('upmsg').textContent=u.error;return}load(u.calls);$('upmsg').textContent='Loaded '+u.calls.length+' calls'+(u.skipped?', skipped '+u.skipped:'')+(u.unknown?'. '+u.unknown+' stopped calls had no recognised reason.':'.')};
+$('reset').onclick=()=>{load(D.makeSample());$('upmsg').textContent=''};
+(function init(){let u=(window.APP_CONFIG&&window.APP_CONFIG.apiBase)||'';try{const q=new URLSearchParams(location.search).get('api');if(q){u=q;localStorage.setItem('pm_api',q)}else if(!u)u=localStorage.getItem('pm_api')||''}catch(e){}setApi(u);load(D.makeSample())})();
+</script></body></html>

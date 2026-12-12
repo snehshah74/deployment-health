@@ -1,18 +1,10 @@
-name = "deployment-health"
+name = "prosper-map"
 main = "worker.js"
-compatibility_date = "2026-12-01"
-compatibility_flags = ["nodejs_compat"]
-
+compatibility_date = "2026-01-01"
 [assets]
 directory = "./docs"
 binding = "ASSETS"
-
-# Optional daily digest (needs CALLS_URL and SLACK_WEBHOOK_URL secrets).
-[triggers]
-crons = ["0 16 * * *"]
-
-# Optional: remember the last run so the digest can say what changed.
-# Create with: npx wrangler kv namespace create STATE   then paste the id below.
-# [[kv_namespaces]]
-# binding = "STATE"
-# id = "<your namespace id>"
+# Secrets (never put these in this file):
+#   npx wrangler secret put GROQ_API_KEY
+#   npx wrangler secret put ACCESS_CODE
+# Optional: ALLOWED_ORIGIN, DATA_URL, DATA_AUTH

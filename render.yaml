@@ -1,9 +1,9 @@
 services:
   - type: web
-    name: deployment-health
+    name: prosper-map
     runtime: node
     plan: free
-    buildCommand: node build-pages.js
+    buildCommand: npm run build
     startCommand: node server.js
     healthCheckPath: /healthz
     envVars:
@@ -11,9 +11,7 @@ services:
         sync: false
       - key: ACCESS_CODE
         sync: false
-      - key: CALLS_URL
+      - key: ALLOWED_ORIGIN
         sync: false
-      - key: SLACK_WEBHOOK_URL
-        sync: false
-      - key: DIGEST_TOKEN
+      - key: DATA_URL
         sync: false
