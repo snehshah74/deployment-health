@@ -1,0 +1,11 @@
+# Free scheduler for a Render free web service, which sleeps when idle.
+# Save as .github/workflows/digest.yml in your repo. Add repository secrets APP_URL and DIGEST_TOKEN.
+name: health-digest
+on:
+  schedule: [{ cron: '0 16 * * 1-5' }]
+  workflow_dispatch:
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -X POST "${{ secrets.APP_URL }}/api/digest" -H "x-digest-token: ${{ secrets.DIGEST_TOKEN }}" --max-time 120

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deployment health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8F9F7;--ink:#10181C;--mut:#55626A;--faint:#8794A0;--rule:rgba(16,24,28,.14);--soft:rgba(16,24,28,.06);--done:#2B7A74;--hand:#DDA43A;--fail:#C8401F;--none:#D3D8DB;--failbg:#FBEEE9;--goodbg:#E7F2EF;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.top{display:flex;align-items:baseline;justify-content:space-between;padding:24px 0 20px}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.01em}
+.tag{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:500;font-size:15px}
+.btn:hover{background:var(--soft)}.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:#27343B}
+.btn.sm{height:32px;padding:0 12px;font-size:14px;border-radius:6px;border-color:var(--rule)}
+.btn[disabled]{opacity:.5;cursor:default}
+.lnk{background:none;border:0;padding:0;font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);cursor:pointer}
+.lnk:hover{text-decoration-color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+/* start */
+.hero{padding:40px 0 20px}
+h1{font-family:var(--serif);font-weight:500;font-size:64px;line-height:1.02;letter-spacing:-.03em;margin:0 0 22px;max-width:12em}
+.lede{font-size:19px;color:var(--mut);max-width:32em;margin:0 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.demo{margin:48px 0 0;padding:28px 0 0;border-top:1px solid var(--rule)}
+.cap{font-size:13px;color:var(--mut);margin:12px 0 0;max-width:46em}
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:44px 0 20px;padding-top:24px;border-top:1px solid var(--rule)}
+.need h2{grid-column:1/-1;font-size:15px;font-weight:600;margin:0 0 10px}
+.need div{padding:10px 0;border-top:1px solid var(--soft);font-size:14px;color:var(--mut)}.need b{display:block;color:var(--ink);font-weight:600}
+.drop{margin:22px 0 0;color:var(--mut);font-size:14px;padding:12px 14px;border:1px dashed var(--rule);border-radius:8px;max-width:34em}
+.drop.over{background:var(--goodbg);border-color:var(--done)}
+.err{display:none;margin-top:16px;background:var(--failbg);color:#7A2410;border-radius:8px;padding:12px 14px;font-size:14px;max-width:38em}
+/* results */
+#res{display:none;padding:12px 0 90px}
+.when{color:var(--mut);font-size:14px;margin:0 0 14px}
+h2.big{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.08;letter-spacing:-.025em;margin:0 0 34px;max-width:19em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:56px}
+.tile{padding:18px 24px 18px 0;border-right:1px solid var(--rule);margin-right:24px}.tile:last-child{border-right:0;margin-right:0}
+.tile .l{font-size:14px;color:var(--mut)}.tile .v{font-family:var(--serif);font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:2px 0}
+.tile .c{font-size:14px;color:var(--mut)}.tile .c.down{color:var(--fail)}.tile .c.up{color:var(--done)}
+.sec{margin:0 0 64px}
+.sec>h3{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.015em;margin:0 0 6px}
+.sec>.sub{color:var(--mut);margin:0 0 24px;max-width:44em}
+/* call tape */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
+.chip{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.bad:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--fail);margin-right:8px}
+.chip.good:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--done);margin-right:8px}
+select{height:34px;border:1px solid var(--rule);border-radius:8px;background:transparent;padding:0 10px;max-width:100%;font-size:14px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.tapehead{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.tapehead b{font-family:var(--serif);font-size:22px;font-weight:500}
+svg text{font-family:var(--sans);font-size:12px;fill:var(--faint)}
+/* findings */
+.find{display:grid;grid-template-columns:230px 1fr;gap:12px 40px;padding:28px 0;border-top:1px solid var(--rule)}
+.find:last-of-type{border-bottom:1px solid var(--rule)}
+.pair{font-family:var(--serif);font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.pair .a{color:var(--faint)}.pair .ar{font-size:26px;color:var(--faint);margin:0 8px;vertical-align:4px;font-family:var(--sans)}.pair .b{color:var(--fail)}
+.pair small{display:block;font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--mut);margin-top:10px;font-weight:400}
+.find h4{font-size:19px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}.find .where{color:var(--mut);margin-bottom:12px}
+.find p{margin:0 0 6px;max-width:44em}.k{color:var(--mut)}
+.row{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.win{border-left:3px solid var(--done);padding:6px 0 6px 14px;margin-top:18px;color:#1D4F4B}
+.none{padding:18px 0;color:var(--mut);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.drill{display:none;grid-column:1/-1;margin-top:10px;padding:20px 0 0;border-top:1px solid var(--soft)}
+.drill h5{font-size:14px;font-weight:600;margin:0 0 8px}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.tk{display:none;grid-column:1/-1;white-space:pre-wrap;font-size:14px;border-left:3px solid var(--ink);padding:4px 0 4px 16px;margin-top:6px;color:#26333A}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;color:var(--mut);text-align:left;font-size:14px;padding:0 12px 8px 0;border-bottom:1px solid var(--rule)}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--soft);vertical-align:middle}
+td.r,th.r{text-align:right}
+.delta{font-size:14px}.delta.d{color:var(--fail)}.delta.u{color:var(--done)}.delta.f{color:var(--faint)}
+.bar{display:inline-block;height:6px;border-radius:2px;background:var(--done);vertical-align:middle;margin-right:10px;opacity:.85}
+/* agent */
+.mode{color:var(--mut);margin:0 0 14px;font-size:14px}
+.qrow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.qrow input{flex:1;min-width:240px;height:44px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:0 2px;border-radius:0}
+.qrow input:focus-visible{outline:0;border-bottom-width:3px}
+#code{display:none;width:160px;flex:none!important;min-width:0!important}
+.steps{margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.steps li{padding:3px 0 3px 18px;position:relative}.steps li:before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:2px;background:var(--done)}
+.plan{margin-top:24px;padding-top:6px}
+.plan .head{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin:0 0 10px;max-width:30em}
+.plan .ans{border-left:3px solid var(--done);padding:4px 0 4px 14px;margin:14px 0}
+.act{padding:14px 0;border-top:1px solid var(--rule)}.act .t{font-weight:600;font-size:17px}.act .w{color:#33414A;margin:2px 0;max-width:46em}.act .o{font-size:14px;color:var(--faint)}
+.note{white-space:pre-wrap;border-left:3px solid var(--rule);padding:6px 0 6px 20px;margin:16px 0;max-width:46em}
+details.rd{margin-top:32px;color:var(--mut);font-size:14px}details.rd summary{cursor:pointer}.pad{padding:14px 0 0}
+h5.s{font-size:14px;font-weight:600;margin:28px 0 6px}
+#grid,.drill{overflow-x:auto}
+@media(max-width:900px){.wrap{padding:0 20px}.bar{display:none}th,td{padding-right:8px}h1{font-size:42px}.lede{font-size:17px}.tag{display:none}h2.big{font-size:32px}.tiles{grid-template-columns:1fr 1fr}.tile{border-right:0;margin-right:0;padding-right:12px;border-bottom:1px solid var(--soft)}.find{grid-template-columns:1fr}.dg{grid-template-columns:1fr}.need{grid-template-columns:1fr}.pair{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="logo">Deployment health</div><div class="tag">A weekly review of AI phone-agent calls</div></div>
+
+<main>
+<section id="start" class="hero">
+  <h1>Which workflows slipped this week, and why</h1>
+  <p class="lede">Upload an export of your AI phone-agent calls. You get the customers, workflows and payers that got worse, the failure reason that grew, a ticket for engineering and a note for each customer.</p>
+  <div class="acts"><button class="btn pri" id="sample">Try the sample: 3,700 calls, 3 customers</button><label class="btn" for="file">Choose a file</label><input id="file" type="file" accept=".csv,.tsv,.txt,.psv" hidden></div>
+  <div class="acts" id="livebox" style="display:none;margin-top:14px"><input id="lcode" type="password" placeholder="Access code" aria-label="Access code for live data" autocomplete="off" style="height:44px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;width:170px;font:inherit;padding:0 2px"><button class="btn" id="live">Load live data</button><span class="tag" id="livenote"></span></div>
+  <div class="drop" id="drop">Or drop a CSV, TSV or pipe-delimited file here. It is read in your browser and nothing is stored.</div>
+  <div class="err" id="err"></div>
+  <div class="demo"><div id="demotape"></div><p class="cap">Every square is one call. This is invented data for one customer's claim status calls with one payer, over 28 days. When the payer's phone menu changed, the red squares appeared.</p></div>
+  <div class="need">
+    <h2>What the file needs</h2>
+    <div><b>date</b>Required. 2026-12-08, 2026-12-08 14:30 or 12/08/2026.</div>
+    <div><b>outcome</b>Required. Completed, transferred, failed, voicemail and similar words are understood.</div>
+    <div><b>customer</b>The health system or practice the call was for.</div>
+    <div><b>workflow</b>Eligibility, claim status, prior authorization.</div>
+    <div><b>payer</b>Needed to find a problem tied to one payer.</div>
+    <div><b>reason</b>Why a call failed or was handed off. Needed to say why.</div>
+  </div>
+</section>
+
+<section id="res">
+  <p class="when" id="when"></p>
+  <h2 class="big" id="headline"></h2>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="sec">
+    <h3>The call tape</h3>
+    <p class="sub">Each square is one call. Pick a finding or any customer workflow to see what happened day by day. The shaded days are this week.</p>
+    <div class="chips" id="chips"></div>
+    <div class="tapehead"><b id="tapetitle"></b><span class="k" id="tapesub"></span></div>
+    <div id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="sec" id="issues"></div>
+
+  <div class="sec">
+    <h3>Every customer and workflow</h3>
+    <p class="sub">This week, with the change from the three weeks before.</p>
+    <div id="grid"></div>
+  </div>
+
+  <div class="sec">
+    <h3>Ask the agent</h3>
+    <p class="sub">It reads the export with tools, checks the numbers, and ranks what to do first.</p>
+    <p class="mode" id="amode"></p>
+    <div class="qrow"><input id="q" placeholder="Optional question, for example: is the Northern Mutual problem on all customers?" aria-label="Question"><input id="code" type="password" placeholder="Access code" aria-label="Access code" autocomplete="off"><button class="btn pri" id="go">Review this week</button></div>
+    <div class="qrow" id="connect" style="display:none;margin-top:14px"><input id="apiurl" placeholder="https://your-deployment.workers.dev" aria-label="Agent backend address"><button class="btn" id="conbtn">Connect</button></div>
+    <ul class="steps" id="steps"></ul>
+    <div id="planout"></div>
+  </div>
+
+  <div class="sec">
+    <h3>Tickets and customer notes</h3>
+    <p class="sub">Written from the numbers in the export. Review before you send; nothing here is sent for you.</p>
+    <div id="outs"></div>
+  </div>
+
+  <div class="acts"><button class="btn" id="dl">Download report</button><button class="btn" id="again">Start over</button></div>
+  <details class="rd" id="read"></details>
+</section>
+</main>
+</div>
+
+<script src="config.js"></script>
+<script>
+/*KIT*/
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>x==null?'n/a':Math.round(x*100)+'%';
+const COL={completed:'#2B7A74',handoff:'#DDA43A',failed:'#C8401F',noanswer:'#D3D8DB',other:'#B7BFC4'};
+const ORDER=['completed','handoff','failed','other','noanswer'];
+let R=null,TEXT='',PLAN=null,SEL=0,agentCfg={enabled:false,needsCode:false,static:true};
+function apiBase(){let b=(window.APP_CONFIG&&APP_CONFIG.apiBase)||'';const q=new URLSearchParams(location.search).get('api');try{if(q){localStorage.setItem('apiBase',q)}if(!b)b=localStorage.getItem('apiBase')||''}catch(e){if(q)b=q}return (q||b).replace(/\/$/,'')}
+let API=apiBase();
+function showErr(m){const e=$('err');e.textContent=m;e.style.display='block'}
+async function run(text){
+  $('err').style.display='none';const r=CallKit.analyze(text,{});
+  if(r.error){showErr(r.error);return}
+  R=r;TEXT=text;PLAN=AgentKit.basePlan(R);SEL=R.issues.length?1:0;draw();$('start').style.display='none';$('res').style.display='block';window.scrollTo(0,0);
+}
+$('sample').onclick=async()=>{try{const r=await fetch('samples/sample-calls.csv');if(!r.ok)throw 0;run(await r.text())}catch(e){showErr('The sample could not be loaded. Upload a file instead.')}};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(run);e.target.value=''};
+const dz=$('drop');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)f.text().then(run)});
+$('again').onclick=()=>{R=null;$('res').style.display='none';$('start').style.display='block';$('planout').innerHTML='';$('steps').innerHTML='';window.scrollTo(0,0)};
+
+/* ---- the call tape: one square per call, one column per day ---- */
+function tape(calls,o){
+  o=o||{};const DAY=864e5,end=o.end,days=28,start=end-27*DAY,W=1056,L=0,top=8,bot=26,pw=W-L;
+  const by=[];for(let i=0;i<days;i++)by.push({completed:0,handoff:0,failed:0,other:0,noanswer:0,n:0});
+  calls.forEach(c=>{const i=Math.round((c.day-start)/DAY);if(i>=0&&i<days){by[i][c.outcome]++;by[i].n++}});
+  const maxN=Math.max.apply(null,by.map(d=>d.n).concat([1])),colw=pw/days;let g='',H;
+  const bandX=colw*21;
+  if(maxN>60){ // too many calls for squares: proportional columns
+    H=230;const ph=H-top-bot;g+='<rect x="'+bandX+'" y="0" width="'+(pw-bandX)+'" height="'+(H-bot+4)+'" fill="#E7F2EF"/>';
+    by.forEach((d,i)=>{let y=top+ph;if(!d.n)return;ORDER.forEach(k=>{const h=ph*d[k]/d.n;if(h<=0)return;y-=h;g+='<rect x="'+(i*colw+3)+'" y="'+y.toFixed(1)+'" width="'+(colw-6)+'" height="'+Math.max(h-1,.5).toFixed(1)+'" fill="'+COL[k]+'"/>'})});
+  }else{
+    let c=1,s,rows;for(c=1;c<=5;c++){s=Math.floor((colw-6)/c)-2;rows=Math.ceil(maxN/c);if(rows*(s+2)<=200&&s>=5)break}
+    s=Math.max(Math.min(Math.floor((colw-6)/c)-2,Math.floor(200/rows)-2),4);const ph=rows*(s+2);H=ph+top+bot;
+    g+='<rect x="'+bandX+'" y="0" width="'+(pw-bandX)+'" height="'+(H-bot+4)+'" fill="#E7F2EF"/>';
+    const gw=c*(s+2)-2;
+    by.forEach((d,i)=>{let k=0;const x0=i*colw+(colw-gw)/2;ORDER.forEach(key=>{for(let j=0;j<d[key];j++){const cx=k%c,ry=Math.floor(k/c);g+='<rect x="'+(x0+cx*(s+2)).toFixed(1)+'" y="'+(top+ph-(ry+1)*(s+2)+2).toFixed(1)+'" width="'+s+'" height="'+s+'" rx="1.5" fill="'+COL[key]+'"/>';k++}})});
+  }
+  [0,7,14,21,27].forEach(i=>{const dt=new Date(start+i*DAY).toISOString().slice(5,10).replace('-','/');g+='<text x="'+(i*colw+colw/2)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===27?'end':'middle')+'"'+(i===0?' dx="-'+(colw/2-1)+'"':'')+(i===27?' dx="'+(colw/2-1)+'"':'')+'>'+dt+'</text>'});
+  g+='<text x="'+(bandX+4)+'" y="'+(H-bot+18)+'" style="fill:#2B7A74;font-weight:600"></text>';
+  return {svg:'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="One square per call, by day">'+g+'</svg>',tot:by.reduce((a,d)=>{ORDER.forEach(k=>a[k]+=d[k]);return a},{completed:0,handoff:0,failed:0,other:0,noanswer:0})};
+}
+function legend(t){const L={completed:'Completed by the agent',handoff:'Handed to a person',failed:'Failed',noanswer:'Voicemail or no answer'};return ['completed','handoff','failed','noanswer'].map(k=>'<span><i style="background:'+COL[k]+'"></i>'+L[k]+' <span class="num">'+t[k]+'</span></span>').join('')}
+function demoTape(){ // illustration only: invented calls for one segment
+  let s=11;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};const end=Date.UTC(2026,11,8),DAY=864e5,calls=[];
+  for(let d=0;d<28;d++){const wk=[0,6].includes(new Date(end-(27-d)*DAY).getUTCDay());const n=Math.round((wk?3:10)*(.85+r()*.3));for(let i=0;i<n;i++){const bad=d>=24;const u=r();const o=u<.05?'noanswer':r()<(bad?.42:.86)?'completed':(r()<(bad?.8:.5)?'failed':'handoff');calls.push({day:end-(27-d)*DAY,outcome:o})}}
+  $('demotape').innerHTML=tape(calls,{end}).svg;
+}
+
+function segs(){const o=[{t:'All calls',f:()=>true}];R.issues.forEach(i=>o.push({t:(i.payer?i.payer+' · ':'')+i.workflow+' · '+i.customer,cls:'bad',f:c=>c.customer===i.customer&&c.workflow===i.workflow&&(!i.payer||c.payer===i.payer),i}));R.wins.forEach(i=>o.push({t:(i.payer?i.payer+' · ':'')+i.workflow+' · '+i.customer,cls:'good',f:c=>c.customer===i.customer&&c.workflow===i.workflow&&(!i.payer||c.payer===i.payer),i}));return o}
+let OTHER=[];
+function drawTape(){
+  const S=segs();const chips=S.map((x,i)=>'<button class="chip '+(x.cls||'')+'" aria-pressed="'+(i===SEL)+'" data-s="'+i+'">'+esc(i===0?x.t:x.t.split(' · ').slice(0,2).join(' · '))+'</button>').join('');
+  OTHER=R.cells.slice().sort((a,b)=>b.calls-a.calls).map(c=>({t:c.customer+' · '+c.workflow,f:k=>k.customer===c.customer&&k.workflow===c.workflow}));
+  $('chips').innerHTML=chips+'<select id="segsel" aria-label="Any customer workflow"><option value="">Any customer workflow</option>'+OTHER.map((o,i)=>'<option value="'+i+'">'+esc(o.t)+'</option>').join('')+'</select>';
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{SEL=+b.dataset.s;drawTape()});
+  $('segsel').onchange=e=>{if(e.target.value==='')return;SEL=-1-(+e.target.value);drawTape();$('segsel').value=String(-1-SEL)};
+  const cur=SEL>=0?S[SEL]:OTHER[-1-SEL];if(SEL<0)$('segsel').value=String(-1-SEL);
+  const end=Date.parse(R.asOf+'T00:00:00Z');const cs=R.calls.filter(cur.f);const t=tape(cs,{end});
+  $('chart').innerHTML=t.svg;$('legend').innerHTML=legend(t.tot);
+  $('tapetitle').textContent=cur.t;const i=cur.i;
+  $('tapesub').textContent=i?pct(i.rateBase)+' completed before, '+pct(i.rateRecent)+' this week':(cs.length.toLocaleString()+' calls in 28 days');
+}
+function draw(){
+  $('when').textContent='Week ending '+R.asOf+(R.hasBaseline?', compared with '+R.baseFrom+' to '+R.recentFrom:'')+' · '+R.rows.toLocaleString()+' calls read'+(R.skipped?', '+R.skipped+' skipped (no readable date)':'');
+  $('headline').textContent=PLAN.headline;
+  const T=R.totals,rc=T.recent,bs=T.base;const hr=x=>x.calls?x.handoff/(x.completed+x.handoff+x.failed+x.other||1):null;
+  const dl=(a,b,good)=>{if(a==null||b==null||!R.hasBaseline)return '<div class="c">&nbsp;</div>';const d=Math.round((a-b)*100);const cls=d===0?'':((d>0)===good?'up':'down');return '<div class="c '+cls+'">'+(d>0?'+':'')+d+' points vs the 3 weeks before</div>'};
+  $('tiles').innerHTML=
+   '<div class="tile"><div class="l">Calls this week</div><div class="v num">'+rc.calls.toLocaleString()+'</div><div class="c">'+(R.hasBaseline?'about '+Math.round(bs.calls/3).toLocaleString()+' a week before':'')+'&nbsp;</div></div>'+
+   '<div class="tile"><div class="l">Completed by the agent</div><div class="v num">'+pct(R.rateRecent)+'</div>'+dl(R.rateRecent,R.rateBase,true)+'</div>'+
+   '<div class="tile"><div class="l">Handed to a person</div><div class="v num">'+pct(hr(rc))+'</div>'+dl(hr(rc),hr(bs),false)+'</div>'+
+   '<div class="tile"><div class="l">Segments that slipped</div><div class="v num">'+R.issues.length+'</div><div class="c">'+(R.wins.length?R.wins.length+' improved':'none improved')+'</div></div>';
+  drawTape();drawIssues();drawGrid();drawOuts();agentUI();drawRead();
+}
+function drawIssues(){
+  let h='<h3>What changed</h3><p class="sub">Only segments with enough calls in both periods and a drop that is unlikely to be chance.</p>';
+  if(!R.hasBaseline)h+='<div class="none">This export covers less than a week of history, so there is nothing to compare yet. Export four weeks to see changes.</div>';
+  else if(!R.issues.length)h+='<div class="none">No customer workflow or payer dropped clearly this week.</div>';
+  R.issues.forEach((i,n)=>{
+    h+='<div class="issue find" id="iss'+n+'"><div class="pair num"><span class="a">'+Math.round(i.rateBase*100)+'%</span><span class="ar">&rarr;</span><span class="b">'+Math.round(i.rateRecent*100)+'%</span><small>completed, about '+i.callsLost+' extra calls lost</small></div>'+
+    '<div><h4>'+esc(i.payer?i.payer+' · '+i.workflow:i.workflow)+'</h4><div class="where">'+esc(i.customer)+'</div>'+
+    '<p>'+(i.reason?'<span class="k">What grew:</span> '+esc(i.reason.reason)+', '+pct(i.reason.recentShare)+' of problem calls now against '+pct(i.reason.baseShare)+' before.':'<span class="k">No single failure reason stands out.</span>')+'</p>'+
+    '<p><span class="k">Next step:</span> '+esc(i.suggestion)+'</p>'+
+    '<div class="row"><button class="lnk" data-i="'+n+'" data-a="tape">Show on the tape</button><button class="lnk" data-i="'+n+'" data-a="drill">Investigate</button><button class="lnk" data-i="'+n+'" data-a="ticket">Show ticket</button></div></div>'+
+    '<div class="tk" id="tk'+n+'"></div><div class="drill" id="dr'+n+'"></div></div>';
+  });
+  R.wins.forEach(w=>{h+='<div class="win">Improved: '+esc(CallKit.issueTitle(w))+'.</div>'});
+  $('issues').innerHTML=h;
+  $('issues').querySelectorAll('button').forEach(b=>b.onclick=()=>{const n=+b.dataset.i,a=b.dataset.a;if(a==='drill')toggleDrill(n);else if(a==='ticket')toggleTicket(n);else{SEL=n+1;drawTape();$('chips').scrollIntoView({behavior:'smooth',block:'center'})}});
+}
+function toggleTicket(n){const t=$('tk'+n);if(t.style.display==='block'){t.style.display='none';return}const k=AgentKit.ticket(R,R.issues[n]);t.textContent=k.title+'\n\n'+k.body+'\n\nSuggested owner: '+k.owner;t.style.display='block'}
+function toggleDrill(n){
+  const d=$('dr'+n);if(d.style.display==='grid'||d.style.display==='block'){d.style.display='none';return}
+  const i=R.issues[n];const x=CallKit.drill(R,{customer:i.customer,workflow:i.workflow,payer:i.payer});
+  let h='<div class="dg"><div><h5>By week</h5><table><tr><th>Week ending</th><th class="r">Calls</th><th class="r">Completed</th></tr>'+x.trend.map(t=>'<tr><td class="num">'+t.weekEnding+'</td><td class="r num">'+t.calls+'</td><td class="r num">'+pct(t.rate)+'</td></tr>').join('')+'</table></div>';
+  h+='<div><h5>Why calls failed or were handed off</h5><table><tr><th>Reason</th><th class="r">This week</th><th class="r">All</th></tr>'+x.reasons.map(r=>'<tr><td>'+esc(r.reason)+'</td><td class="r num">'+r.recent+'</td><td class="r num">'+r.total+'</td></tr>').join('')+'</table></div>';
+  h+='<div><h5>'+(i.payer?'Payer':'Payers in this workflow')+'</h5>'+(x.payers.length?'<table><tr><th>Payer</th><th class="r">Now</th><th class="r">Before</th></tr>'+x.payers.map(p=>'<tr><td>'+esc(p.payer)+'</td><td class="r num">'+pct(p.rateRecent)+'</td><td class="r num">'+pct(p.rateBase)+'</td></tr>').join('')+'</table>':'<p class="k">This view is already one payer.</p>')+'</div></div>';
+  d.innerHTML=h;d.style.display='block';
+}
+function drawGrid(){
+  let h='<table><tr><th>Customer</th><th>Workflow</th><th class="r">Calls this week</th><th>Completed now</th><th class="r">Change</th></tr>';
+  R.cells.slice().sort((a,b)=>a.customer.localeCompare(b.customer)||a.workflow.localeCompare(b.workflow)).forEach(c=>{
+    const d=c.rateRecent!=null&&c.rateBase!=null?Math.round((c.rateRecent-c.rateBase)*100):null;const col=d!=null&&d<=-5?'var(--fail)':'var(--done)';
+    h+='<tr><td>'+esc(c.customer)+'</td><td>'+esc(c.workflow)+'</td><td class="r num">'+c.recent.calls+'</td><td class="num"><span class="bar" style="width:'+Math.round((c.rateRecent||0)*90)+'px;background:'+col+'"></span>'+pct(c.rateRecent)+'</td><td class="r num">'+(d==null?'<span class="delta f">n/a</span>':'<span class="delta '+(d<=-5?'d':d>=5?'u':'f')+'">'+(d>0?'+':'')+d+' points</span>')+'</td></tr>'});
+  $('grid').innerHTML=h+'</table>';
+}
+function drawOuts(){
+  let h='<div class="row" style="margin:0;align-items:center"><label for="cust" class="k">Customer</label><select id="cust">'+R.customers.map((c,i)=>'<option value="'+i+'">'+esc(c)+'</option>').join('')+'</select><button class="lnk" id="cpn">Copy note</button></div><div class="note" id="note"></div>';
+  h+='<h5 class="s">Engineering tickets</h5>';
+  if(!PLAN.tickets.length)h+='<p class="k">Nothing flagged, so no tickets.</p>';
+  PLAN.tickets.forEach((t,i)=>{h+='<div class="act"><div class="t">'+esc(t.title)+'</div><div class="o">Suggested owner: '+esc(t.owner)+'</div><div class="row" style="margin-top:8px"><button class="lnk" data-t="'+i+'">Copy ticket</button></div></div>'});
+  $('outs').innerHTML=h;const show=()=>{$('note').textContent=PLAN.notes[+$('cust').value].body};$('cust').onchange=show;show();
+  const cp=(txt,b)=>{navigator.clipboard.writeText(txt).then(()=>{const o=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=o,1400)},()=>{})};
+  $('cpn').onclick=e=>cp($('note').textContent,e.target);
+  $('outs').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=PLAN.tickets[+b.dataset.t];cp(t.title+'\n\n'+t.body+'\n\nSuggested owner: '+t.owner,b)});
+}
+function drawRead(){
+  $('read').innerHTML='<summary>How the file was read</summary><div class="pad"><p>Columns found: '+esc(R.columns.join(', '))+'. Delimiter: '+(R.delim==='\t'?'tab':R.delim==='|'?'pipe':R.delim===';'?'semicolon':'comma')+'.</p><table><tr><th>Outcome in your file</th><th>Read as</th><th class="r">Calls</th></tr>'+R.outcomeLabels.map(o=>'<tr><td>'+esc(o.raw)+'</td><td>'+esc(CallKit.OUTCOME_LABEL[o.as])+'</td><td class="r num">'+o.calls+'</td></tr>').join('')+'</table><p>Completion is completed calls divided by calls that reached a person or system. Voicemail and no answer are left out. A segment is flagged only when both periods have at least 25 reached calls, the drop is 10 points or more, and it is statistically clear.</p></div>';
+}
+async function loadCfg(){
+  try{const r=await fetch(API+'/api/agent');if(!r.ok)throw 0;agentCfg=await r.json();if(typeof agentCfg.enabled!=='boolean')throw 0}catch(e){agentCfg={enabled:false,needsCode:false,static:true}}
+  $('livebox').style.display=agentCfg.feed?'flex':'none';if(R)agentUI();
+}
+$('live').onclick=async()=>{const b=$('live');b.disabled=true;$('livenote').textContent='Loading';try{const r=await fetch(API+'/api/feed',{headers:{'x-access-code':$('lcode').value}});const j=await r.json();if(!r.ok){$('livenote').textContent='';showErr(j.error||'Could not load live data.');return}$('livenote').textContent='';run(j.csv)}catch(e){$('livenote').textContent='';showErr('Could not reach the server.')}finally{b.disabled=false}};
+function connect(){const v=($('apiurl').value||'').trim().replace(/\/$/,'');if(!/^https?:\/\//.test(v)){$('amode').textContent='Enter the full address, starting with https://';return}try{localStorage.setItem('apiBase',v)}catch(e){}API=v;$('amode').textContent='Connecting';loadCfg()}
+function agentUI(){
+  $('code').style.display=agentCfg.needsCode?'block':'none';
+  const cx=$('connect');if(cx)cx.style.display=agentCfg.static?'flex':'none';
+  $('amode').textContent=agentCfg.static?'Not connected to an agent. The checks above run in your browser; the AI agent needs your own backend. Paste its address below, or deploy one (see the README).':agentCfg.enabled?'AI agent on ('+(agentCfg.provider||'model')+(agentCfg.model?', '+agentCfg.model:'')+'). It checks the export with tools before it answers.':'No model is set up on the server, so you get the rule-based plan.';
+  renderPlan(PLAN,[]);
+}
+function renderPlan(p,trace){
+  $('steps').innerHTML=trace.map(t=>'<li>'+esc(t.note)+'</li>').join('');
+  let h='<div class="plan"><p class="head">'+esc(p.headline)+'</p>';
+  if(p.answer)h+='<div class="ans">'+esc(p.answer)+'</div>';
+  if(p.note)h+='<p class="k">'+esc(p.note)+'</p>';
+  p.actions.forEach(a=>{h+='<div class="act"><div class="t">'+a.priority+'. '+esc(a.title)+'</div><div class="w">'+esc(a.why)+'</div><div class="o">Owner: '+esc(a.owner)+(a.callsLost?' · about '+a.callsLost+' extra calls lost':'')+'</div></div>'});
+  if(!p.actions.length)h+='<p class="k">Nothing to act on this week.</p>';
+  $('planout').innerHTML=h+'</div>';
+}
+$('go').onclick=async()=>{
+  const b=$('go');b.disabled=true;b.textContent='Reviewing';$('steps').innerHTML='<li>Starting</li>';
+  try{
+    let out;
+    if(!agentCfg.static){const r=await fetch(API+'/api/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({csv:TEXT,question:$('q').value.trim(),code:$('code').value})});out=await r.json();if(!r.ok&&!out.plan){$('steps').innerHTML='';$('planout').innerHTML='<div class="err" style="display:block">'+esc(out.error||'The agent could not run.')+'</div>';return}if(out.error)out.plan.note=out.error}
+    else out={plan:AgentKit.basePlan(R),trace:[]};
+    PLAN=out.plan;$('headline').textContent=PLAN.headline;renderPlan(PLAN,out.trace||[]);drawOuts();
+  }catch(e){$('steps').innerHTML='';$('planout').innerHTML='<div class="err" style="display:block">The agent could not be reached. Check the connection and try again.</div>'}
+  finally{b.disabled=false;b.textContent='Review this week'}
+};
+$('dl').onclick=()=>{
+  let m='# Deployment health, week ending '+R.asOf+'\n\n'+PLAN.headline+'\n\n';
+  PLAN.actions.forEach(a=>{m+=a.priority+'. '+a.title+'\n   '+a.why+'\n   Owner: '+a.owner+'\n\n'});
+  if(PLAN.improved&&PLAN.improved.length){m+='## Improved\n'+PLAN.improved.map(x=>'- '+x).join('\n')+'\n\n'}
+  m+='## Tickets\n\n'+PLAN.tickets.map(t=>'### '+t.title+'\n\n'+t.body+'\n\nSuggested owner: '+t.owner).join('\n\n')+'\n\n## Customer notes\n\n'+PLAN.notes.map(n=>'### '+n.customer+'\n\n'+n.body).join('\n\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'text/markdown'}));a.download='deployment-health-'+R.asOf+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('conbtn').onclick=connect;demoTape();loadCfg();
+</script>
+</body>
+</html>

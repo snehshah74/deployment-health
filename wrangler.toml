@@ -1,0 +1,18 @@
+name = "deployment-health"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./docs"
+binding = "ASSETS"
+
+# Optional daily digest (needs CALLS_URL and SLACK_WEBHOOK_URL secrets).
+[triggers]
+crons = ["0 16 * * *"]
+
+# Optional: remember the last run so the digest can say what changed.
+# Create with: npx wrangler kv namespace create STATE   then paste the id below.
+# [[kv_namespaces]]
+# binding = "STATE"
+# id = "<your namespace id>"

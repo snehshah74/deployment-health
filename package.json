@@ -1,0 +1,13 @@
+{
+  "name": "deployment-health",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node test/run.js && node test/agent-test.js",
+    "samples": "node samples/generate.js",
+    "build": "node build-pages.js",
+    "start": "node server.js",
+    "digest": "node scripts/digest.js"
+  },
+  "engines": { "node": ">=18" }
+}

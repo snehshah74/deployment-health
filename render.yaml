@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: deployment-health
+    runtime: node
+    plan: free
+    buildCommand: node build-pages.js
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ACCESS_CODE
+        sync: false
+      - key: CALLS_URL
+        sync: false
+      - key: SLACK_WEBHOOK_URL
+        sync: false
+      - key: DIGEST_TOKEN
+        sync: false
