@@ -105,5 +105,5 @@ $('plan').onclick=async()=>{const msg=$('amsg');msg.style.display='none';$('step
  $('plan').disabled=false;$('plan').textContent='Pick the first fixes'};
 $('load').onclick=()=>{const u=D.parseCalls($('csv').value);if(u.error){$('upmsg').textContent=u.error;return}load(u.calls);$('upmsg').textContent='Loaded '+u.calls.length+' calls'+(u.skipped?', skipped '+u.skipped:'')+(u.unknown?'. '+u.unknown+' stopped calls had no recognised reason.':'.')};
 $('reset').onclick=()=>{load(D.makeSample());$('upmsg').textContent=''};
-(function init(){let u=(window.APP_CONFIG&&window.APP_CONFIG.apiBase)||'';try{const q=new URLSearchParams(location.search).get('api');if(q){u=q;localStorage.setItem('pm_api',q)}else if(!u)u=localStorage.getItem('pm_api')||''}catch(e){}setApi(u);load(D.makeSample())})();
+(function init(){let u=(window.APP_CONFIG&&window.APP_CONFIG.apiBase)||'';try{const q=new URLSearchParams(location.search).get('api');if(q){u=q;localStorage.setItem('pm_api',q)}else if(!u)u=localStorage.getItem('pm_api')||''}catch(e){}if(!u){fetch(location.origin+'/api/agent').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.enabled==='boolean')setApi(location.origin)}).catch(function(){})}setApi(u);load(D.makeSample())})();
 </script></body></html>
