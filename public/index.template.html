@@ -34,7 +34,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:64px;line-height:1.02;lett
 .need{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:44px 0 20px;padding-top:24px;border-top:1px solid var(--rule)}
 .need h2{grid-column:1/-1;font-size:15px;font-weight:600;margin:0 0 10px}
 .need div{padding:10px 0;border-top:1px solid var(--soft);font-size:14px;color:var(--mut)}.need b{display:block;color:var(--ink);font-weight:600}
-.drop{margin:22px 0 0;color:var(--mut);font-size:14px;padding:12px 14px;border:1px dashed var(--rule);border-radius:8px;max-width:34em}
+.drop{margin:22px 0 0;color:var(--mut);font-size:14px;padding:18px 20px;border:1.5px dashed #B8BEC2;border-radius:10px;max-width:34em}.drop b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
 .drop.over{background:var(--goodbg);border-color:var(--done)}
 .err{display:none;margin-top:16px;background:var(--failbg);color:#7A2410;border-radius:8px;padding:12px 14px;font-size:14px;max-width:38em}
 /* results */
@@ -111,7 +111,7 @@ h5.s{font-size:14px;font-weight:600;margin:28px 0 6px}
   <p class="lede">Upload an export of your AI phone-agent calls. You get the customers, workflows and payers that got worse, the failure reason that grew, a ticket for engineering and a note for each customer.</p>
   <div class="acts"><button class="btn pri" id="sample">Try the sample: 3,700 calls, 3 customers</button><label class="btn" for="file">Choose a file</label><input id="file" type="file" accept=".csv,.tsv,.txt,.psv" hidden></div>
   <div class="acts" id="livebox" style="display:none;margin-top:14px"><input id="lcode" type="password" placeholder="Access code" aria-label="Access code for live data" autocomplete="off" style="height:44px;border:0;border-bottom:1.5px solid var(--ink);background:transparent;width:170px;font:inherit;padding:0 2px"><button class="btn" id="live">Load live data</button><span class="tag" id="livenote"></span></div>
-  <div class="drop" id="drop">Or drop a CSV, TSV or pipe-delimited file here. It is read in your browser and nothing is stored.</div>
+  <div class="drop" id="drop"><b>Drop a file here</b>CSV, TSV or pipe-delimited. It is read in your browser and nothing is stored.</div>
   <div class="err" id="err"></div>
   <div class="demo"><div id="demotape"></div><p class="cap">Every square is one call. This is invented data for one customer's claim status calls with one payer, over 28 days. When the payer's phone menu changed, the red squares appeared.</p></div>
   <div class="need">
@@ -214,10 +214,14 @@ function tape(calls,o){
   return {svg:'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="One square per call, by day">'+g+'</svg>',tot:by.reduce((a,d)=>{ORDER.forEach(k=>a[k]+=d[k]);return a},{completed:0,handoff:0,failed:0,other:0,noanswer:0})};
 }
 function legend(t){const L={completed:'Completed by the agent',handoff:'Handed to a person',failed:'Failed',noanswer:'Voicemail or no answer'};return ['completed','handoff','failed','noanswer'].map(k=>'<span><i style="background:'+COL[k]+'"></i>'+L[k]+' <span class="num">'+t[k]+'</span></span>').join('')}
-function demoTape(){ // illustration only: invented calls for one segment
-  let s=11;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};const end=Date.UTC(2026,11,8),DAY=864e5,calls=[];
-  for(let d=0;d<28;d++){const wk=[0,6].includes(new Date(end-(27-d)*DAY).getUTCDay());const n=Math.round((wk?3:10)*(.85+r()*.3));for(let i=0;i<n;i++){const bad=d>=24;const u=r();const o=u<.05?'noanswer':r()<(bad?.42:.86)?'completed':(r()<(bad?.8:.5)?'failed':'handoff');calls.push({day:end-(27-d)*DAY,outcome:o})}}
-  $('demotape').innerHTML=tape(calls,{end}).svg;
+function demoTape(){ // illustration only: invented records for one segment; the shape differs per tool
+  let h=7;for(const ch of 'deployment-health')h=(h*31+ch.charCodeAt(0))>>>0;let s=h||11;const r=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296};
+  const end=Date.UTC(2026,11,8),DAY=864e5,calls=[],onset=22+Math.floor(r()*4),base=.82+r()*.08,after=.34+r()*.16,vol=8+Math.floor(r()*5);
+  for(let d=0;d<28;d++){const wk=[0,6].includes(new Date(end-(27-d)*DAY).getUTCDay());const n=Math.round((wk?3:vol)*(.85+r()*.3));for(let i=0;i<n;i++){const bad=d>=onset;const u=r();const o=u<.05?'noanswer':r()<(bad?after:base)?'completed':(r()<(bad?.8:.5)?'failed':'handoff');calls.push({day:end-(27-d)*DAY,outcome:o})}}
+  let svg=tape(calls,{end}).svg;
+  if(true){const m=/viewBox="0 0 (\d+) (\d+)"/.exec(svg),W=+m[1],H=+m[2],x=W/28*onset+(W/28)/2,dt=new Date(end-(27-onset)*DAY).toISOString().slice(5,10).replace('-','/');
+    svg=svg.replace(m[0],'viewBox="0 0 '+W+' '+(H+34)+'"').replace('</svg>','<line x1="'+x+'" y1="'+(H-24)+'" x2="'+x+'" y2="'+(H+6)+'" stroke="'+COL.failed+'" stroke-width="1.5"/><text x="'+x+'" y="'+(H+26)+'" text-anchor="'+(x>W-300?'end':'start')+'" style="fill:'+COL.failed+';font-weight:600;font-size:15px">'+dt+': '+'Payer changes its phone menu'.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text></svg>');}
+  $('demotape').innerHTML=svg;
 }
 
 function segs(){const o=[{t:'All calls',f:()=>true}];R.issues.forEach(i=>o.push({t:(i.payer?i.payer+' · ':'')+i.workflow+' · '+i.customer,cls:'bad',f:c=>c.customer===i.customer&&c.workflow===i.workflow&&(!i.payer||c.payer===i.payer),i}));R.wins.forEach(i=>o.push({t:(i.payer?i.payer+' · ':'')+i.workflow+' · '+i.customer,cls:'good',f:c=>c.customer===i.customer&&c.workflow===i.workflow&&(!i.payer||c.payer===i.payer),i}));return o}
