@@ -1,0 +1,901 @@
+Call ID,Payer,Menu path,Outcome,Reason
+C7000,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7001,Atlas Benefits,Main menu > Provider services,Dropped,speech
+C7002,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7003,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7004,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7005,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7006,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7007,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7008,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7009,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7010,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7011,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7012,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7013,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7014,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7015,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7016,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7017,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7018,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7019,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7020,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7021,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7022,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7023,Orchid Health,Main menu > Provider services,Dropped,wrong
+C7024,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7025,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,wrong
+C7026,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7027,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7028,Atlas Benefits,Main menu > Provider services,Dropped,wrong
+C7029,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7030,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7031,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7032,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7033,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7034,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7035,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7036,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,missing
+C7037,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7038,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,hold
+C7039,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7040,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7041,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7042,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7043,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7044,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,hold
+C7045,Orchid Health,Main menu > Provider services,Dropped,speech
+C7046,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7047,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7048,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7049,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7050,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7051,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,missing
+C7052,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7053,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7054,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7055,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7056,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7057,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7058,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7059,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7060,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7061,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7062,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7063,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7064,Lumen Care,Main menu > Provider services > Claims > Claim status,Dropped,loop
+C7065,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7066,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7067,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7068,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7069,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID,Dropped,wrong
+C7070,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7071,Orchid Health,Main menu,Dropped,wrong
+C7072,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7073,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7074,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7075,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7076,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7077,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7078,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7079,Orchid Health,Main menu > Provider services > Claims,Dropped,speech
+C7080,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7081,Atlas Benefits,Main menu > Provider services > Claims > Claim status,Dropped,loop
+C7082,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7083,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7084,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7085,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7086,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7087,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7088,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7089,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7090,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7091,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7092,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7093,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7094,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7095,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7096,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7097,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7098,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7099,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7100,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7101,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7102,Lumen Care,Main menu > Provider services > Claims,Dropped,hold
+C7103,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7104,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7105,Atlas Benefits,Main menu > Provider services,Dropped,speech
+C7106,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7107,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7108,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7109,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7110,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7111,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7112,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7113,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7114,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7115,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7116,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7117,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7118,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7119,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7120,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7121,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7122,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7123,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7124,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7125,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7126,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7127,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7128,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7129,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7130,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7131,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7132,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7133,Atlas Benefits,Main menu,Dropped,loop
+C7134,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7135,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7136,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7137,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7138,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7139,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7140,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7141,Orchid Health,Main menu > Provider services > Prior authorization,Dropped,wrong
+C7142,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,missing
+C7143,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7144,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7145,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7146,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7147,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7148,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7149,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7150,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7151,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7152,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7153,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7154,Atlas Benefits,Main menu,Dropped,loop
+C7155,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7156,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7157,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7158,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7159,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7160,Lumen Care,Main menu > Provider services > Claims,Dropped,missing
+C7161,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7162,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7163,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7164,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7165,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7166,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7167,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,loop
+C7168,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7169,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7170,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7171,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,loop
+C7172,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7173,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7174,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7175,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7176,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7177,Lumen Care,Main menu,Dropped,speech
+C7178,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7179,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7180,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7181,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7182,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7183,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7184,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7185,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7186,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7187,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7188,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7189,Atlas Benefits,Main menu > Provider services > Eligibility,Dropped,speech
+C7190,Orchid Health,Main menu > Provider services > Claims,Dropped,wrong
+C7191,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7192,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7193,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7194,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7195,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7196,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7197,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7198,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7199,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7200,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7201,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7202,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7203,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7204,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID,Dropped,loop
+C7205,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7206,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7207,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7208,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7209,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7210,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7211,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7212,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7213,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7214,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7215,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7216,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7217,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7218,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7219,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7220,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7221,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,wrong
+C7222,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7223,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7224,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7225,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7226,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7227,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7228,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7229,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7230,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7231,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7232,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7233,Granite Mutual,Main menu,Dropped,wrong
+C7234,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7235,Orchid Health,Main menu > Provider services > Claims > Claim status,Dropped,missing
+C7236,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7237,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7238,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7239,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7240,Granite Mutual,Main menu,Dropped,missing
+C7241,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7242,Atlas Benefits,Main menu > Provider services,Dropped,speech
+C7243,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7244,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7245,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7246,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7247,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7248,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7249,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7250,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7251,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7252,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7253,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7254,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7255,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7256,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7257,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7258,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7259,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7260,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7261,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7262,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7263,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7264,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7265,Lumen Care,Main menu > Provider services > Claims,Dropped,hold
+C7266,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7267,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7268,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7269,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7270,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7271,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7272,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7273,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7274,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7275,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7276,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7277,Lumen Care,Main menu > Provider services > Eligibility,Dropped,loop
+C7278,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7279,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7280,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7281,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7282,Atlas Benefits,Main menu,Dropped,loop
+C7283,Orchid Health,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7284,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7285,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,missing
+C7286,Lumen Care,Main menu,Dropped,speech
+C7287,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7288,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7289,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7290,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7291,Atlas Benefits,Main menu > Provider services,Dropped,hold
+C7292,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7293,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7294,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7295,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7296,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7297,Orchid Health,Main menu > Provider services,Dropped,wrong
+C7298,Orchid Health,Main menu,Dropped,missing
+C7299,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7300,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7301,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7302,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7303,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7304,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7305,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7306,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7307,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7308,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7309,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7310,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7311,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7312,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7313,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7314,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7315,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7316,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7317,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7318,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7319,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7320,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7321,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7322,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7323,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7324,Orchid Health,Main menu,Dropped,wrong
+C7325,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7326,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7327,Granite Mutual,Main menu,Dropped,hold
+C7328,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7329,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7330,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7331,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7332,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7333,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7334,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7335,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7336,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7337,Granite Mutual,Main menu,Dropped,speech
+C7338,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7339,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7340,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7341,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7342,Atlas Benefits,Main menu > Provider services,Dropped,wrong
+C7343,Orchid Health,Main menu > Provider services > Claims > Claim status,Dropped,wrong
+C7344,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7345,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7346,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,missing
+C7347,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7348,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7349,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7350,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7351,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7352,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7353,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7354,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7355,Lumen Care,Main menu > Provider services > Prior authorization > Auth status,Dropped,hold
+C7356,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,hold
+C7357,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7358,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7359,Lumen Care,Main menu,Dropped,speech
+C7360,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7361,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7362,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,loop
+C7363,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7364,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7365,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7366,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7367,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7368,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7369,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7370,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7371,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7372,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7373,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7374,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7375,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7376,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7377,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7378,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7379,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7380,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7381,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7382,Atlas Benefits,Main menu > Provider services > Claims,Dropped,loop
+C7383,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7384,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7385,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7386,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7387,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7388,Granite Mutual,Main menu > Provider services,Dropped,hold
+C7389,Lumen Care,Main menu > Provider services > Claims,Dropped,hold
+C7390,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7391,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7392,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7393,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7394,Granite Mutual,Main menu > Provider services > Claims,Dropped,hold
+C7395,Atlas Benefits,Main menu > Provider services,Dropped,missing
+C7396,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,wrong
+C7397,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7398,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7399,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7400,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7401,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7402,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7403,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7404,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7405,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7406,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7407,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7408,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7409,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7410,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7411,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7412,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7413,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7414,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7415,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7416,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7417,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7418,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7419,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7420,Orchid Health,Main menu,Dropped,loop
+C7421,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7422,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7423,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7424,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7425,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7426,Orchid Health,Main menu > Provider services,Dropped,speech
+C7427,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7428,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7429,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7430,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7431,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7432,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7433,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7434,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7435,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7436,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,hold
+C7437,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7438,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7439,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7440,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7441,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7442,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7443,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7444,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7445,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7446,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7447,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7448,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7449,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7450,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7451,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7452,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number,Dropped,loop
+C7453,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7454,Lumen Care,Main menu > Provider services > Prior authorization > Auth status,Dropped,speech
+C7455,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7456,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7457,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7458,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7459,Atlas Benefits,Main menu > Provider services > Claims > Claim status,Dropped,loop
+C7460,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7461,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7462,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7463,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7464,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7465,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7466,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7467,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7468,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7469,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7470,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7471,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,hold
+C7472,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7473,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7474,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7475,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7476,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7477,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7478,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7479,Atlas Benefits,Main menu > Provider services > Claims,Dropped,speech
+C7480,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7481,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7482,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7483,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7484,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7485,Granite Mutual,Main menu,Dropped,speech
+C7486,Atlas Benefits,Main menu > Provider services > Eligibility,Dropped,loop
+C7487,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7488,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7489,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,loop
+C7490,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7491,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7492,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7493,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7494,Granite Mutual,Main menu > Provider services > Claims,Dropped,wrong
+C7495,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7496,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7497,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7498,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7499,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7500,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7501,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7502,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7503,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7504,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7505,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7506,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7507,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7508,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7509,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7510,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7511,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7512,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7513,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7514,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7515,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7516,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7517,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7518,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7519,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7520,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7521,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7522,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7523,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7524,Granite Mutual,Main menu > Provider services > Eligibility,Dropped,missing
+C7525,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7526,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7527,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7528,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7529,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7530,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7531,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7532,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7533,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7534,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7535,Granite Mutual,Main menu > Provider services > Eligibility,Dropped,missing
+C7536,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7537,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7538,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7539,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7540,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7541,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7542,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7543,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7544,Lumen Care,Main menu > Provider services > Eligibility,Dropped,missing
+C7545,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7546,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7547,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7548,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7549,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7550,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7551,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7552,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7553,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7554,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7555,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7556,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7557,Atlas Benefits,Main menu > Provider services,Dropped,speech
+C7558,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7559,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7560,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7561,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7562,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7563,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7564,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7565,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7566,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7567,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7568,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7569,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7570,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7571,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7572,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7573,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7574,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7575,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7576,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7577,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7578,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7579,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7580,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7581,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7582,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7583,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7584,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7585,Orchid Health,Main menu > Provider services,Dropped,loop
+C7586,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7587,Orchid Health,Main menu > Provider services,Dropped,speech
+C7588,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7589,Atlas Benefits,Main menu > Provider services,Dropped,loop
+C7590,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7591,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7592,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7593,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7594,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7595,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7596,Atlas Benefits,Main menu,Dropped,wrong
+C7597,Granite Mutual,Main menu > Provider services,Dropped,hold
+C7598,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7599,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7600,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7601,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7602,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7603,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7604,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7605,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7606,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7607,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7608,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7609,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7610,Atlas Benefits,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7611,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7612,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7613,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7614,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7615,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7616,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7617,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7618,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7619,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7620,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7621,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7622,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7623,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7624,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7625,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7626,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7627,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7628,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7629,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7630,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7631,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7632,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7633,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7634,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7635,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7636,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7637,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7638,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7639,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7640,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7641,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7642,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7643,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7644,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7645,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7646,Atlas Benefits,Main menu > Provider services,Dropped,loop
+C7647,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7648,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7649,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7650,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,wrong
+C7651,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7652,Atlas Benefits,Main menu,Dropped,speech
+C7653,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7654,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7655,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7656,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7657,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7658,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7659,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7660,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7661,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,wrong
+C7662,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7663,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7664,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7665,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7666,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7667,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7668,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,missing
+C7669,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7670,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7671,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7672,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7673,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7674,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7675,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7676,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7677,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7678,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7679,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7680,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7681,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7682,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7683,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7684,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7685,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7686,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7687,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7688,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7689,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7690,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7691,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7692,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7693,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7694,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7695,Atlas Benefits,Main menu > Provider services,Dropped,loop
+C7696,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7697,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7698,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7699,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7700,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7701,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7702,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7703,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7704,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7705,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7706,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7707,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7708,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7709,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7710,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7711,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7712,Granite Mutual,Main menu > Provider services > Claims,Dropped,wrong
+C7713,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7714,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7715,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7716,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7717,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7718,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7719,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7720,Granite Mutual,Main menu > Provider services > Claims,Dropped,speech
+C7721,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7722,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7723,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7724,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7725,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7726,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7727,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7728,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number,Dropped,loop
+C7729,Atlas Benefits,Main menu > Provider services,Dropped,speech
+C7730,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7731,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7732,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7733,Atlas Benefits,Main menu > Provider services,Dropped,hold
+C7734,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7735,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7736,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7737,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7738,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7739,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7740,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7741,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7742,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7743,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7744,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7745,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7746,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7747,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7748,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7749,Orchid Health,Main menu,Dropped,hold
+C7750,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7751,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7752,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7753,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7754,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7755,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7756,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7757,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7758,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7759,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7760,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7761,Granite Mutual,Main menu,Dropped,loop
+C7762,Granite Mutual,Main menu,Dropped,hold
+C7763,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7764,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7765,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7766,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7767,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7768,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7769,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7770,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7771,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7772,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7773,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7774,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7775,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7776,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7777,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7778,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7779,Atlas Benefits,Main menu > Provider services > Claims,Dropped,missing
+C7780,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7781,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7782,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number,Dropped,hold
+C7783,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7784,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7785,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7786,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,missing
+C7787,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,hold
+C7788,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7789,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7790,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7791,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7792,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7793,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,wrong
+C7794,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7795,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,loop
+C7796,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,missing
+C7797,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7798,Lumen Care,Main menu > Provider services,Dropped,wrong
+C7799,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7800,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,speech
+C7801,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7802,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7803,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7804,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7805,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7806,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7807,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7808,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7809,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7810,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7811,Lumen Care,Main menu,Dropped,missing
+C7812,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7813,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7814,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7815,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7816,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7817,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7818,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7819,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7820,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7821,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7822,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7823,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7824,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7825,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7826,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth,Dropped,speech
+C7827,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7828,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7829,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7830,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7831,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7832,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7833,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7834,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7835,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7836,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7837,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7838,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7839,Lumen Care,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7840,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7841,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7842,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7843,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7844,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7845,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7846,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7847,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7848,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7849,Orchid Health,Main menu,Dropped,speech
+C7850,Orchid Health,Main menu > Provider services > Claims,Dropped,wrong
+C7851,Lumen Care,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7852,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7853,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7854,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID,Dropped,missing
+C7855,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7856,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7857,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7858,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7859,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7860,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7861,Granite Mutual,Main menu > Provider services > Claims > Claim status,Dropped,hold
+C7862,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7863,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7864,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7865,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7866,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7867,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,speech
+C7868,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7869,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7870,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7871,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7872,Orchid Health,Main menu,Dropped,hold
+C7873,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7874,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7875,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7876,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7877,Orchid Health,Main menu,Dropped,hold
+C7878,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7879,Atlas Benefits,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7880,Atlas Benefits,Main menu > Provider services > Eligibility,Dropped,speech
+C7881,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7882,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7883,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status,Dropped,loop
+C7884,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7885,Atlas Benefits,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7886,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI,Dropped,wrong
+C7887,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number,Dropped,missing
+C7888,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7889,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7890,Granite Mutual,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7891,Orchid Health,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7892,Lumen Care,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7893,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7894,Orchid Health,Main menu > Provider services > Prior authorization > Auth status > Enter auth number > Answer,Completed,
+C7895,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7896,Granite Mutual,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
+C7897,Orchid Health,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7898,Granite Mutual,Main menu > Provider services > Claims > Claim status > Enter NPI > Enter claim number > Answer,Completed,
+C7899,Atlas Benefits,Main menu > Provider services > Eligibility > Enter member ID > Enter date of birth > Answer,Completed,
