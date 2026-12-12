@@ -237,4 +237,40 @@ $('plan').onclick=async()=>{const msg=$('amsg');msg.style.display='none';$('step
 $('load').onclick=()=>{const u=D.parseCalls($('csv').value);if(u.error){$('upmsg').textContent=u.error;return}load(u.calls);$('upmsg').textContent='Loaded '+u.calls.length+' calls'+(u.skipped?', skipped '+u.skipped:'')+(u.unknown?'. '+u.unknown+' stopped calls had no recognised reason.':'.')};
 $('reset').onclick=()=>{load(D.makeSample());$('upmsg').textContent=''};
 (function init(){let u=(window.APP_CONFIG&&window.APP_CONFIG.apiBase)||'';try{const q=new URLSearchParams(location.search).get('api');if(q){u=q;localStorage.setItem('pm_api',q)}else if(!u)u=localStorage.getItem('pm_api')||''}catch(e){}if(!u){fetch(location.origin+'/api/agent').then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.enabled==='boolean')setApi(location.origin)}).catch(function(){})}setApi(u);load(D.makeSample())})();
+(function intake(){
+ var NOUN='call',KEY='pm',csv=document.getElementById('csv'),ld=document.getElementById('load'),rs=document.getElementById('reset'),um=document.getElementById('upmsg');
+ if(!csv||!ld)return;
+ var cols=(csv.getAttribute('placeholder')||'').replace(/,/g,', ');
+ var st=document.createElement('style');
+ st.textContent='#intake{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:12px auto;padding:12px 16px;border:2px solid currentColor;border-radius:10px;box-sizing:border-box}#intake.drag{outline:4px dashed currentColor;outline-offset:3px}#intake .it{min-width:220px;flex:1 1 280px}#intake .it b{display:block;font-size:15px}#intake .it span{display:block;font-size:13px;opacity:.75;margin-top:2px}#intake .ir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#intake input[type=url]{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid currentColor;border-radius:8px;background:transparent;color:inherit;width:min(250px,100%)}#intake .btn{cursor:pointer;display:inline-block}';
+ document.head.appendChild(st);
+ var bar=document.createElement('div');bar.id='intake';
+ bar.innerHTML='<div class="it"><b id="ititle">Sample data</b><span id="isub">This is an invented '+NOUN+' list. Upload your own CSV ('+cols+') and everything below runs on it. You can also drop a file anywhere on this page.</span></div><div class="ir"><label class="btn pri" for="ifile">Upload CSV</label><input id="ifile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><input id="ilink" type="url" placeholder="or a link to a CSV" aria-label="Link to a CSV"><button class="btn" id="igo" type="button">Load link</button><button class="btn" id="isamp" type="button" style="display:none">Use sample</button></div>';
+ var h=document.querySelector('header,.top');
+ if(h&&h.parentNode)h.parentNode.insertBefore(bar,h.nextSibling);else document.body.insertBefore(bar,document.body.firstChild);
+ var T=function(id){return document.getElementById(id)};
+ function lsget(k){try{return localStorage.getItem(KEY+'_'+k)||''}catch(e){return ''}}
+ function lsset(k,v){try{if(v)localStorage.setItem(KEY+'_'+k,v);else localStorage.removeItem(KEY+'_'+k)}catch(e){}}
+ function apply(text,label,src){
+  csv.value=text;ld.click();
+  var m=um?um.textContent:'',ok=/^Loaded/i.test(m);
+  if(ok){T('ititle').textContent=label;T('isub').textContent=m;T('isamp').style.display='';lsset('data',text.length<4e6?text:'');lsset('label',label);lsset('link',src||'')}
+  else{T('isub').textContent=m||'That file did not load. Check the columns.'}
+  return ok}
+ function readFile(f){if(!f)return;if(f.size>6e6){T('isub').textContent='That file is over 6 MB. Upload a smaller export.';return}
+  f.text().then(function(t){apply(t,f.name,'')}).catch(function(){T('isub').textContent='Could not read that file.'})}
+ function readLink(u){u=(u||'').trim();if(!/^https?:\/\//i.test(u)){T('isub').textContent='Paste a full link that starts with https://';return Promise.resolve(false)}
+  T('isub').textContent='Loading the link…';
+  return fetch(u).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()}).then(function(t){if(/^\s*<(!doctype|html)/i.test(t)){T('isub').textContent='That link opens a web page, not a CSV. In Google Sheets use File, Share, Publish to web, then choose CSV.';return false}return apply(t,u.replace(/^https?:\/\//,'').slice(0,60),u)}).catch(function(){T('isub').textContent='The browser could not read that link. Publish the sheet as CSV (Google Sheets: File, Share, Publish to web) or upload the file instead.';return false})}
+ T('ifile').onchange=function(e){readFile(e.target.files[0]);e.target.value=''};
+ T('igo').onclick=function(){readLink(T('ilink').value)};
+ T('ilink').onkeydown=function(e){if(e.key==='Enter')readLink(T('ilink').value)};
+ T('isamp').onclick=function(){if(rs)rs.click();lsset('data','');lsset('label','');lsset('link','');T('ititle').textContent='Sample data';T('isub').textContent='Back on the invented '+NOUN+' list.';T('isamp').style.display='none';T('ilink').value=''};
+ ['dragenter','dragover'].forEach(function(n){document.addEventListener(n,function(e){if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],'Files')>=0){e.preventDefault();bar.classList.add('drag')}})});
+ ['dragleave','drop'].forEach(function(n){document.addEventListener(n,function(e){if(n==='drop'||e.target===document||!e.relatedTarget)bar.classList.remove('drag')})});
+ document.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f){e.preventDefault();readFile(f)}});
+ var link=lsget('link'),saved=lsget('data'),label=lsget('label');
+ if(link){T('ilink').value=link;readLink(link).then(function(ok){if(!ok&&saved)apply(saved,label||'Saved file','')})}
+ else if(saved)apply(saved,label||'Saved file','');
+})();
 </script></body></html>
